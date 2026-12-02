@@ -25,6 +25,8 @@ class Names:
     clusters: dict[uuid.UUID, JokeCluster]
     # The persona field's options by id: what a joke's persona says.
     personas: dict[str, str]
+    # Each premise's Vibe, as get_premise gives it: Not sure when unset.
+    premise_vibes: dict[uuid.UUID, str]
 
 
 def persona_labels(db: Session, user: User) -> dict[str, str]:
@@ -34,18 +36,21 @@ def persona_labels(db: Session, user: User) -> dict[str, str]:
 
 
 def load_names(db: Session, user: User) -> Names:
+    personas = persona_labels(db, user)
+    premises = db.execute(
+        select(Premise.id, Premise.take, Premise.persona).where(Premise.user_id == user.id)
+    ).all()
     return Names(
         topics=by_id(db.execute(select(Topic.id, Topic.name).where(Topic.user_id == user.id))),
         subtopics=by_id(
             db.execute(select(Subtopic.id, Subtopic.name).where(Subtopic.user_id == user.id))
         ),
-        premises=by_id(
-            db.execute(select(Premise.id, Premise.take).where(Premise.user_id == user.id))
-        ),
+        premises={p.id: p.take for p in premises},
         clusters={
             c.id: c for c in db.scalars(select(JokeCluster).where(JokeCluster.user_id == user.id))
         },
-        personas=persona_labels(db, user),
+        personas=personas,
+        premise_vibes={p.id: personas.get(p.persona or "", NOT_SURE) for p in premises},
     )
 
 

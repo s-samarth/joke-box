@@ -72,10 +72,21 @@ def entry_fields(entry: Any, names: Names, places: dict[str, int]) -> dict[str, 
             "kind": "premise",
             "premise_id": str(entry.premise_id) if entry.premise_id else None,
             "premise": take,
+            "vibe": names.premise_vibes.get(entry.premise_id) if entry.premise_id else None,
             "only_if_previous_premise_landed": entry.gate,
             "jokes": jokes,
         }
     return {"kind": "jokes_without_premise", "title": entry.title or None, "jokes": jokes}
+
+
+def premise_brief(names: Names, premise_id: uuid.UUID | None) -> dict[str, str | None]:
+    """A joke's premise take and that premise's Vibe (both null with no premise)."""
+    if premise_id is None:
+        return {"premise": None, "premise_vibe": None}
+    return {
+        "premise": names.premises.get(premise_id),
+        "premise_vibe": names.premise_vibes.get(premise_id),
+    }
 
 
 def beats_out(

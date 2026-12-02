@@ -40,7 +40,17 @@ DETAIL = BRIEF | {
     "from_voice_notes",
 }
 # A joke in a set's running order.
-RUNNING = BRIEF | {"place", "role", "optional", "loose", "premise", "follows_id", "vibe", "generic"}
+RUNNING = BRIEF | {
+    "place",
+    "role",
+    "optional",
+    "loose",
+    "premise",
+    "follows_id",
+    "vibe",
+    "generic",
+    "premise_vibe",
+}
 SET = {
     "id",
     "name",
@@ -116,6 +126,7 @@ ENTRIES = {
         "kind",
         "premise_id",
         "premise",
+        "vibe",
         "jokes",
         "only_if_previous_premise_landed",
         "bridges_after",
