@@ -7,6 +7,8 @@ from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
 from app.connector import library
+from app.connector.jokes import load_names
+from app.connector.set_beats import premise_brief
 from tests.conftest import random_topic_id, signed_in
 from tests.test_connector_voice import user
 from tests.test_jokes import put_joke
@@ -74,6 +76,11 @@ def test_claude_reads_a_premises_vibe_by_name(db: Session) -> None:
     assert library.get_premise(db, me, premise_id)["vibe"] == "Bakchod"
     [listed] = library.list_premises(db, me, query="Fake vibe take")["premises"]
     assert listed["vibe"] == "Bakchod"
+    # get_set gives the same Vibe for the premise a joke or a beat rests on.
+    names = load_names(db, me)
+    brief = premise_brief(names, uuid.UUID(premise_id))
+    assert brief == {"premise": "Fake vibe take", "premise_vibe": "Bakchod"}
+    assert premise_brief(names, None) == {"premise": None, "premise_vibe": None}
 
 
 def test_generic_starts_unanswered_and_a_save_without_it_keeps_it(alice: TestClient) -> None:
