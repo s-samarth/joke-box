@@ -45,6 +45,7 @@ export const LISTS: [file: string, path: string, step: string][] = [
   ['set-fields.json', '/api/set-fields', 'Set label fields'],
   ['venues.json', '/api/venues', 'Venues'],
   ['shows.json', '/api/logs', 'Shows'],
+  ['noticings.json', '/api/noticings', 'Noticings'],
   ['observations.json', '/api/observations', 'Observations'],
   ['observation-topics.json', '/api/observation-topics', 'Observation kinds'],
   ['rewrites.json', '/api/brainstorms', 'Rewrites'],

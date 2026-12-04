@@ -11,6 +11,7 @@ describe('the Ideas tab', () => {
     expect(ideasScreen('/premises')).toBe('/premises')
     expect(ideasScreen('/premises/abc')).toBe('/premises')
     expect(ideasScreen('/observations/xyz')).toBe('/observations')
+    expect(ideasScreen('/noticing/n1')).toBe('/noticing')
     expect(ideasScreen('/premisesque')).toBeNull()
     expect(ideasScreen('/jokes')).toBeNull()
   })
@@ -24,6 +25,8 @@ describe('the Ideas tab', () => {
     expect(lastIdeas()).toBe('/observations')
     rememberIdeas('/premises')
     expect(lastIdeas()).toBe('/premises')
+    rememberIdeas('/noticing')
+    expect(lastIdeas()).toBe('/noticing')
   })
 
   it('falls back to Premises when storage is blocked', () => {

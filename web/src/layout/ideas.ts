@@ -1,11 +1,12 @@
 /**
- * The phone's Ideas tab holds two screens, Premises and Observations, and opens on whichever you
+ * The phone's Ideas tab holds three screens, Noticing, Observations and Premises, and opens on whichever you
  * used last. That choice is a per-device habit, like the brainstorm pen, so it lives in
  * localStorage and never syncs. Without storage (a private window) it opens on Premises.
  */
 
-/** In the switch's order, left to right: raw material first, like Home's tabs. */
+/** In the switch's order, left to right: the order an idea moves in, raw material first. */
 export const IDEAS = [
+  { to: '/noticing', label: 'Noticing' },
   { to: '/observations', label: 'Observations' },
   { to: '/premises', label: 'Premises' },
 ] as const
@@ -21,7 +22,8 @@ export const ideasScreen = (pathname: string): IdeasScreen | null =>
 /** The Ideas screen you used last on this device. */
 export function lastIdeas(): IdeasScreen {
   try {
-    return localStorage.getItem(KEY) === '/observations' ? '/observations' : '/premises'
+    const saved = localStorage.getItem(KEY)
+    return IDEAS.find((s) => s.to === saved)?.to ?? '/premises'
   } catch {
     return '/premises'
   }

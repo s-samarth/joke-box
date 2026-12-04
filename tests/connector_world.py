@@ -45,6 +45,11 @@ def full_jokebox(db: Session) -> Iterator[tuple[TestClient, str]]:
     noticed = str(uuid.uuid4())
     browser.put(f"/api/observations/{noticed}", json={"text": "Fake noticed"})
     browser.put(f"/api/observations/{noticed}/links/premises/{premise}")
+    caught = str(uuid.uuid4())
+    topics = [random_topic_id(browser)]
+    body = {"body": "Fake caught", "title": "Fake", "topic_ids": topics, "starred": True}
+    browser.put(f"/api/noticings/{caught}", json=body)
+    browser.put(f"/api/noticings/{caught}/links/observations/{noticed}")
     browser.put(f"/api/craft-notes/{uuid.uuid4()}", json=note_in(browser) | {"title": "Fake"})
     browser.put(f"/api/analyses/{uuid.uuid4()}", json={"title": "Fake", "body": "Fake why"})
     browser.put(f"/api/setlists/{uuid.uuid4()}", json=fields.beats_set(jokes, premise))

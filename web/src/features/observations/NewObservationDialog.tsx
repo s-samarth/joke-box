@@ -17,17 +17,19 @@ interface Props {
   /** What it starts filed under: the list's filters. */
   topicId?: string | null
   kindId?: string | null
+  /** The words it starts with (written from a noticing). */
+  text?: string
   onCreated: (id: string) => void
 }
 
-export function NewObservationDialog({ onClose, topicId = null, kindId = null, onCreated }: Props) {
+export function NewObservationDialog({ onClose, topicId = null, kindId = null, text: startText = '', onCreated }: Props) {
   const { data: topics = [] } = useTopics()
   const { data: kinds = [] } = useObservationKinds()
   const save = useSaveObservation()
   const newTopic = useNewTopic()
   const newKind = useNewKind()
   const { toast } = useFeedback()
-  const [text, setText] = useState('')
+  const [text, setText] = useState(startText)
   const [picked, setTopic] = useState<string | null>(topicId)
   const topic = picked ?? randomTopicId(topics) ?? null
   const [kind, setKind] = useState<string | null>(kindId)
@@ -51,11 +53,11 @@ export function NewObservationDialog({ onClose, topicId = null, kindId = null, o
   }
 
   return (
-    <Modal open onOpenChange={(o) => !o && onClose()} dirty={Boolean(text.trim())} title="New observation"
+    <Modal open onOpenChange={(o) => !o && onClose()} dirty={text.trim() !== startText.trim()} title="New observation"
       footer={<Button variant="tape" disabled={!text.trim()} onClick={create}>Save</Button>}>
       <div className="space-y-4">
-        <Field label="What did you notice?">
-          <Textarea autoFocus placeholder="Not a joke yet, just what you saw" value={text} onChange={(e) => setText(e.target.value)} />
+        <Field label="The exact detail">
+          <Textarea autoFocus placeholder="One sharp line: what exactly you saw or heard" value={text} onChange={(e) => setText(e.target.value)} />
         </Field>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Topic">

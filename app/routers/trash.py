@@ -13,6 +13,7 @@ from app.models import (
     Brainstorm,
     CraftNote,
     Joke,
+    Noticing,
     Observation,
     PerformanceLog,
     Premise,
@@ -71,6 +72,8 @@ def describe(row: Trashable, found: Lookups) -> tuple[str, str] | None:
             on_it = len(row.trashed_joke_ids or [])
             detail = f"{on_it} joke{'s' * (on_it != 1)} go back on it" if on_it else ""
             return first_line(row.take, "Untitled premise"), detail
+        case Noticing():
+            return first_line(row.title or row.body, "Empty noticing"), ""
         case Observation():
             return first_line(row.text, "Empty observation"), ""
         case WritingSession():

@@ -11,7 +11,7 @@ export function readme(lists: Record<string, unknown>, now: Date, missing: strin
     'JokeBox: everything, downloaded ' + now.toISOString().replace('T', ' ').slice(0, 16) + ' UTC',
     '',
     `${n('jokes.json', 'joke')} (${n('clusters.json', 'cluster')} of versions), ${n('premises.json', 'premise')}, ${n('sets.json', 'set')}, ${n('shows.json', 'show')},`,
-    `${n('observations.json', 'observation')}, ${n('brainstorm-sessions.json', 'brainstorm session')}, ${n('rewrites.json', 'rewrite')},`,
+    `${n('noticings.json', 'noticing')}, ${n('observations.json', 'observation')}, ${n('brainstorm-sessions.json', 'brainstorm session')}, ${n('rewrites.json', 'rewrite')},`,
     `${n('craft-notes.json', 'Craft note')}, ${n('watchlist.json', 'watchlist item')}, ${n('analyses.json', 'analysis', 'analyses')},`,
     `${n('voice-notes.json', 'voice note')} (${recordings.filter((r) => r.has_audio).length} with a recording).`,
     '',

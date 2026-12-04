@@ -20,6 +20,8 @@ export interface MenuItem {
   checked?: boolean
   /** A quiet note at the end of the row, such as how many things it holds. */
   count?: number
+  /** Picking it leaves the menu open, so several boxes can be ticked in a row. */
+  keepOpen?: boolean
 }
 
 /** A quiet title over the items under it, to split a menu into parts. */
@@ -58,7 +60,7 @@ function Items({ items, Item }: { items: MenuRow[]; Item: typeof DropdownMenu.It
         ) : 'heading' in i ? (
           <div key={`h${n}`} role="presentation" className="px-3 pt-2 pb-1 text-[11.5px] font-semibold tracking-[0.13em] text-faint uppercase">{i.heading}</div>
         ) : (
-          <Item key={i.label} role={i.checked === undefined ? 'menuitem' : 'menuitemcheckbox'} aria-checked={i.checked} className={row(i.danger)} disabled={i.disabled} onSelect={i.onSelect}>
+          <Item key={i.label} role={i.checked === undefined ? 'menuitem' : 'menuitemcheckbox'} aria-checked={i.checked} className={row(i.danger)} disabled={i.disabled} onSelect={(e) => { if (i.keepOpen) e.preventDefault(); i.onSelect() }}>
             {i.icon}
             <span className="flex-1">{i.label}</span>
             {i.count !== undefined && <span className="text-sm text-faint tabular">{i.count}</span>}

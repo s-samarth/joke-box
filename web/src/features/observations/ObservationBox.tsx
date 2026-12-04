@@ -1,5 +1,6 @@
 /**
- * Log something you noticed. Not a joke, just the observation, filed under a topic (the joke
+ * Log an observation: the one sharp line with the exact detail (rawer things go in Noticing),
+ * filed under a topic (the joke
  * topics) and a kind if it isn't a plain observation. Both stay picked, so you can log a run of
  * things about the same subject.
  */
@@ -37,7 +38,7 @@ export function ObservationBox({ initialTopicId = null, initialKindId = null }: 
       <label htmlFor="observation-text" className="sr-only">Observation</label>
       <textarea id="observation-text" rows={2} value={text} onChange={(e) => setText(e.target.value)}
         onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit() } }}
-        placeholder="What did you notice? (not a joke yet)"
+        placeholder="The exact detail, in one line"
         className="block w-full resize-none bg-transparent px-4 pt-3.5 pb-2 text-lg leading-snug text-paper outline-none placeholder:text-faint" />
       <div className="flex items-center gap-2 px-3 pb-3">
         <div className="flex min-w-0 flex-1 gap-1.5" role="group" aria-label="File it under">

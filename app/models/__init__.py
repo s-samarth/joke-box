@@ -16,6 +16,7 @@ from app.models.library import (
     joke_type_links,
 )
 from app.models.notebook import Observation, ObservationTopic, WritingSession
+from app.models.noticing import Noticing, NoticingLog
 from app.models.reviews import ShowReview
 from app.models.set_fields import SetFieldConfig
 from app.models.shows import (
@@ -47,6 +48,8 @@ __all__ = [
     "CraftArea",
     "CraftNote",
     "NoteKind",
+    "Noticing",
+    "NoticingLog",
     "Premise",
     "Observation",
     "ObservationTopic",

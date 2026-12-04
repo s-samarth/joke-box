@@ -39,6 +39,7 @@ def test_library_tools(claude: tuple[TestClient, str]) -> None:
         "clusters",
         "sets",
         "shows_logged",
+        "noticings",
         "observations",
         "craft_areas",
         "statuses",
