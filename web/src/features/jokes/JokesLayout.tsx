@@ -4,12 +4,12 @@
  * screen shows the map beside the list, and an iPad gives the list the whole width. A cluster
  * (/jokes/c/:clusterId) opens beside the list the same way.
  */
-import { Download, Layers, MoreHorizontal } from 'lucide-react'
+import { Download, Layers, MoreHorizontal, Plus } from 'lucide-react'
 import { Outlet, useMatch, useParams } from 'react-router'
 import { useClusters, type Cluster } from '../../api/clusters'
 import { useJokes, useTopics } from '../../api/library'
 import type { Joke, SetField, Topic } from '../../api/types'
-import { IconButton } from '../../components/ui/Button'
+import { Button, IconButton } from '../../components/ui/Button'
 import { SplitView, WIDE_LIST } from '../../components/ui/SplitView'
 import { EmptyState, PageHead, Spinner } from '../../components/ui/pieces'
 import { Dropdown } from '../../components/ui/Menu'
@@ -63,6 +63,7 @@ export function JokesLayout() {
     <>
       <PageHead title="Jokes">
         <ViewSwitch current={view} query={f.query} compact={Boolean(openId)} />
+        <Button variant="tape" small icon={<Plus size={15} />} onClick={() => openCapture()}><span className="max-sm:sr-only">New</span></Button>
         <Dropdown items={[
           ...(view === 'list' ? [{ label: 'Show cluster names', icon: <Layers size={16} />, checked: f.showClusterNames, onSelect: () => f.set({ versions: f.showClusterNames ? 'lead' : null }) }] : []),
           { label: 'Export as CSV', icon: <Download size={16} />, onSelect: () => exportCsv(f.visible, allJokes, topics, clusters, persona), disabled: !f.visible.length },
