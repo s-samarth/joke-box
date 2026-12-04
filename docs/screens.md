@@ -14,8 +14,10 @@ visit, so the app opens fast on a phone.
 [UpdatePrompt.tsx](../web/src/layout/UpdatePrompt.tsx), [AccountMenu.tsx](../web/src/layout/AccountMenu.tsx),
 [Refresh.tsx](../web/src/layout/Refresh.tsx).
 
-- **Desktop (≥1024 px):** a fixed left rail. It holds the wordmark, a yellow **New joke** button,
-  every screen in `NAV` order, the sync light with its label, and your avatar and email. The
+- **Desktop (≥1024 px):** a fixed left rail. It holds the wordmark, the yellow + button (named for
+  what it adds here, **New noticing** on most screens), every screen in `NAV` order (Home, Search,
+  then the way an idea travels: Noticing, Observations, Premises, Jokes, Sets, Shows; then Activity,
+  Craft, Voice notes, Brainstorm, Watchlist, Analysis, Trash), the sync light with its label, and your avatar and email. The
   wordmark and **New joke** stay pinned at the top and the sync light and account at the bottom;
   only the list of screens scrolls when the window is too short (an iPad in landscape). The rail
   and the pages start below the iPad's status bar, where iPadOS blurs whatever sits under it.
@@ -39,9 +41,11 @@ visit, so the app opens fast on a phone.
   1024 px the rail lists all three screens, so the switch hides.
   The **+** adds whatever the screen holds ([useAddAction.ts](../web/src/layout/useAddAction.ts)):
   a premise on Premises, a show on Shows, a set on the list of Sets, an observation on
-  Observations, a noticing on Noticing, and a New joke anywhere else (inside a set you're building too). **More** opens a bottom sheet that groups every other screen: **Find**
-  (Search), **Write** (Activity, Voice notes, Brainstorm), **Perform** (Sets, Shows), **Study**
-  (Craft, Watchlist, Analysis) and **Deleted** (Trash). While you're on one of those screens,
+  Observations, a joke on Jokes and inside a set you're building, and a **New noticing** anywhere
+  else: what you usually have is something noticed, not a joke yet. That sheet opens over the
+  screen you're on and leaves you there; the toast's **Open** goes to the noticing. **More** opens a bottom sheet that groups every other screen, in the rail's order: **Find**
+  (Search), **Perform** (Sets, Shows), **Progress** (Activity), **Study** (Craft, Watchlist,
+  Analysis), **Capture** (Voice notes, Brainstorm) and **Deleted** (Trash). While you're on one of those screens,
   the More tab shows as the current one.
 - One list in `nav.ts` feeds both the rail and the bar, so they can't drift apart.
 - **Sync light:** "All changes saved", "Saving…", or "Offline, N waiting to sync". It counts
@@ -297,7 +301,8 @@ From the top:
 - **List, Map, Web:** a switch in the Jokes header shows the same jokes, with the same filters,
   as a list, the joke map (`/jokes/map`) or the premise web (`/jokes/web`). Map and Web take the
   whole screen under the header and filters, on every device. Beside an open joke the switch is
-  three icons.
+  three icons. **New** beside it opens the New joke sheet, filed where the list is filtered to,
+  as on Premises and Observations (a yellow + on a phone, where the header is narrow).
 - **List:** a search box ("Search words, tags, notes") and menus in one row that scrolls sideways (a wheel over the row slides it; one over an open menu scrolls only the menu): Topic, then Subtopic once a topic is picked, Premise, Type,
   Status (with **Manage statuses…**), Vibe (each side, Not sure), Generic (Generic, Non-generic, Generic not answered), and Sort (Newest, Oldest, Recently edited, Strongest, Weakest, Longest). Each row shows the
   setup and the punchline (two lines each), strength ticks (or a faint "Unrated"), type dots, the topic, the date it was added (or

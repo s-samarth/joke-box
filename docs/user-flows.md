@@ -21,8 +21,10 @@ The journeys JokeBox is built around, step by step. Screen names link to [screen
 3. Press **Enter**. The joke is saved to **Random** with sensible defaults (Draft status,
    unrated) and appears in Jokes at once. A toast offers to open it.
 
-**With details (+ button):**
-1. Tap **+** in the phone bar (or **New joke** on the desktop rail).
+**With details (New on Jokes):**
+1. On **Jokes**, tap **New** in the header, or the **+** in the phone bar (or **New joke** on the
+   desktop rail): on Jokes and inside a set, the + writes a joke. Everywhere else it starts a
+   noticing.
 2. The New joke sheet opens, filed under the topic you're looking at, if any.
 3. Fill in as much as you want: alternate punches, tag lines, the observations it came from (**From observations**,
    right under the words: type a few words, tap a match), strength, types, topic and subtopic

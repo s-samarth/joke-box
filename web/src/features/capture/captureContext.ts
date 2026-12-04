@@ -7,6 +7,8 @@ export interface CaptureApi {
    * or following a joke. `onCreated` gets the new joke's id once it's saved.
    */
   openCapture: (prefill?: Prefill) => void
+  /** Open the New noticing sheet over whatever screen you're on (the + button's default). */
+  openNoticing: () => void
 }
 
 export const CaptureContext = createContext<CaptureApi | null>(null)
