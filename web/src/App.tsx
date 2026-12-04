@@ -29,6 +29,9 @@ const PrintView = named(() => import('./features/sets/PrintView'), 'PrintView')
 const ShowsPage = named(() => import('./features/shows/ShowsPage'), 'ShowsPage')
 const BrainstormPage = named(() => import('./features/brainstorm/BrainstormPage'), 'BrainstormPage')
 const SessionPage = named(() => import('./features/brainstorm/SessionPage'), 'SessionPage')
+const NoticingLayout = named(() => import('./features/noticing/NoticingLayout'), 'NoticingLayout')
+const NoNoticingSelected = named(() => import('./features/noticing/NoticingLayout'), 'NoNoticingSelected')
+const NoticingPage = named(() => import('./features/noticing/NoticingPage'), 'NoticingPage')
 const ObservationsLayout = named(() => import('./features/observations/ObservationsLayout'), 'ObservationsLayout')
 const NoObservationSelected = named(() => import('./features/observations/ObservationsLayout'), 'NoObservationSelected')
 const ObservationPage = named(() => import('./features/observations/ObservationPage'), 'ObservationPage')
@@ -77,6 +80,10 @@ export function App() {
           <Route path="shows" element={<ShowsPage />} />
           <Route path="activity" element={<ActivityPage />} />
           <Route path="daily" element={<Navigate to="/activity" replace />} />
+          <Route path="noticing" element={<NoticingLayout />}>
+            <Route index element={<NoNoticingSelected />} />
+            <Route path=":noticingId" element={<NoticingPage />} />
+          </Route>
           <Route path="observations" element={<ObservationsLayout />}>
             <Route index element={<NoObservationSelected />} />
             <Route path=":observationId" element={<ObservationPage />} />

@@ -44,7 +44,7 @@ New rows get their UUID in the browser (`crypto.randomUUID()`) and are saved wit
 therefore never makes a duplicate. That's what makes the offline queue safe.
 
 ## Optimistic updates and the offline queue
-Saving and deleting jokes, premises, clusters, observations (and linking one to what came from
+Saving and deleting jokes, premises, clusters, noticings and observations (and linking either to what came from
 it), brainstorm sessions, shows, sets, set label fields, rewrites, voice note details, watchlist
 routines, analyses, craft notes, the joke board and the Trash's restore and erase are registered as **mutation defaults**
 under fixed keys (`setMutationDefaults`), each spreading the shared `QUEUED` options from
@@ -103,7 +103,7 @@ under fixed keys (`setMutationDefaults`), each spreading the shared `QUEUED` opt
   older text back over the newer with this device's own version as its base (no clash). Signing
   out counts these, and recordings that failed to upload, in its warning, since it wipes them.
   "Reload a fresh copy" keeps this device's own version chains and moved sessions.
-- **Written-at times:** new jokes, premises, observations, voice notes and craft notes send `created_at`, so
+- **Written-at times:** new jokes, premises, noticings, observations, voice notes and craft notes send `created_at`, so
   something written offline keeps the time it was written; the server keeps it on create only and
   caps it at now.
 - **Edits on two devices (jokes):** every joke has a `version`. A save sends the version it was
@@ -116,12 +116,15 @@ under fixed keys (`setMutationDefaults`), each spreading the shared `QUEUED` opt
   without the check. Resending the very same edit is never a clash, and a save that changes
   nothing (Save with no edit, a word typed and deleted) doesn't move the version on, so it can't
   make another device's waiting edit clash.
-- **Shows, sets, Craft notes, observations, premises and clusters go the same way** (`sendChecked` in
+- **Shows, sets, Craft notes, noticings, observations, premises and clusters go the same way** (`sendChecked` in
   ownVersions.ts), each with Couldn't sync and Keep mine. A cluster's save queues before the joke
   saves that put versions in it ([clusters.ts](../web/src/api/clusters.ts)); dissolving one shows
   as "Dissolve cluster" in Couldn't sync. Observation saves live in
   [observationSaves.ts](../web/src/api/observationSaves.ts), not queryClient.ts, which
-  ownVersions.ts imports.
+  ownVersions.ts imports; noticing saves are in [noticings.ts](../web/src/api/noticings.ts) the
+  same way. A noticing's page saves 1.2 seconds after you stop typing and at once when the app is
+  hidden or the page closes ([useNoticingDraft.ts](../web/src/features/noticing/useNoticingDraft.ts)),
+  so closing it abruptly never loses words.
 - **Brainstorm sessions** send `base_version` the same way, with the chain of
   own versions in [ownVersions.ts](../web/src/api/ownVersions.ts) (one per kind; the joke one
   keeps its old cache key), but a session's clash never throws a version away ([sessionClash.ts](../web/src/api/sessionClash.ts)): the

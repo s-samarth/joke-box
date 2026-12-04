@@ -32,14 +32,14 @@ visit, so the app opens fast on a phone.
   what's on the device.
 - **Phone:** a slim header (wordmark, sync icon, avatar) and a bottom bar laid out as
   **Home · Jokes · + · Ideas · More**.
-  **Ideas** ([ideas.ts](../web/src/layout/ideas.ts)) opens Premises or Observations, whichever
-  you used last on this device (Premises the first time, or when storage is blocked), and stays lit on both. A
-  **Observations | Premises** switch with their counts ([IdeasSwitch.tsx](../web/src/layout/IdeasSwitch.tsx))
-  sits at the top of both lists wherever the bottom bar shows (phones and an upright iPad); from
-  1024 px the rail lists both screens, so the switch hides.
+  **Ideas** ([ideas.ts](../web/src/layout/ideas.ts)) opens Noticing, Observations or Premises, whichever
+  you used last on this device (Premises the first time, or when storage is blocked), and stays lit on all three. A
+  **Noticing | Observations | Premises** switch with their counts ([IdeasSwitch.tsx](../web/src/layout/IdeasSwitch.tsx)),
+  in the order an idea moves through them, sits at the top of the three lists wherever the bottom bar shows (phones and an upright iPad); from
+  1024 px the rail lists all three screens, so the switch hides.
   The **+** adds whatever the screen holds ([useAddAction.ts](../web/src/layout/useAddAction.ts)):
   a premise on Premises, a show on Shows, a set on the list of Sets, an observation on
-  Observations, and a New joke anywhere else (inside a set you're building too). **More** opens a bottom sheet that groups every other screen: **Find**
+  Observations, a noticing on Noticing, and a New joke anywhere else (inside a set you're building too). **More** opens a bottom sheet that groups every other screen: **Find**
   (Search), **Write** (Activity, Voice notes, Brainstorm), **Perform** (Sets, Shows), **Study**
   (Craft, Watchlist, Analysis) and **Deleted** (Trash). While you're on one of those screens,
   the More tab shows as the current one.
@@ -92,8 +92,9 @@ in IST and the headline **"Got something?"** with a search button beside it (it 
 |---|---|---|
 | Daily joke nudge | `daily/DailyBanner.tsx` | Days since your last new joke: today written, a small green line with your streak; 1 or 2 days, yellow **Write a joke today**; 3 to 7, red **N days without a joke**; over a week, a dark, spooky card (a drifting ghost, a cobweb, a flickering line; still under reduced motion). Waits for the jokes to load so it never flashes the wrong state. On Home its button opens the Joke tab |
 | Voice notes | `TodayVoice.tsx` | The same recorder as the Voice screen, plus "All N" |
-| Write | `CaptureTabs.tsx` | Three tabs, **Observation** (picked when Home opens), **Premise** and **Joke**, each with its own box; the words stay on this device through a tab switch or reload until you submit or erase them. Observation: `ObservationBox` (text, Topic, Kind, **Log it**). Premise: `premises/PremiseBox.tsx` (the take, "Because…", Topic, **Add premise**; the toast's **Open** goes to it). Joke: `QuickCapture.tsx` (setup and punchline; Enter saves to Random). The nudge's **Write it** switches to Joke and puts the cursor in the setup |
-| Your material | `LibraryTiles.tsx` | Three tiles, **Observations**, **Premises** and **Jokes** (the tabs' order), each with its count and its Activity colour; a tap opens that list |
+| Noticing | `TodayNoticing.tsx` | One box for the raw thing you just caught ("Noticed something?"), with an apricot edge; Enter or **Note it** saves it as a new noticing. Under it, **Add to** offers up to three pages (starred first, then the most recently changed): pick one and the button becomes **Add**, and Enter puts the words on the end of that page. "All N · M starred" opens [Noticing](#noticing-noticing-and-noticingnoticingid). The words stay on this device until saved |
+| Write | `CaptureTabs.tsx` | Three tabs, **Observation** (picked when Home opens), **Premise** and **Joke**, each with its own box; the words stay on this device through a tab switch or reload until you submit or erase them. Observation: `ObservationBox` ("The exact detail, in one line", Topic, Kind, **Log it**). Premise: `premises/PremiseBox.tsx` (the take, "Because…", Topic, **Add premise**; the toast's **Open** goes to it). Joke: `QuickCapture.tsx` (setup and punchline; Enter saves to Random). The nudge's **Write it** switches to Joke and puts the cursor in the setup |
+| Your material | `LibraryTiles.tsx` | Four tiles, **Noticing**, **Observations**, **Premises** and **Jokes** (the funnel's order), each with its count and its Activity colour; a tap opens that list |
 | Activity | `TodayActivity.tsx`, `daily/ActivityPanel.tsx` | The same streak cards, calendar card and Today box as [Activity](#activity-activity), plus **Open**. The pulse, highlights and year review are on Activity only |
 | Brainstorm | `TodayBrainstorm.tsx` | Start a session, or pick up the last one |
 | Craft | `TodayCraft.tsx`, `craft/PathLadder.tsx` | **Path:** a small copy of the Craft staircase: the first Path note with tick boxes still open, how many are done, and the next step (one small staircase per heading when the note has tracks). When the step names minutes, it shows your most solid material on one topic (Strong and Killer jokes, by runtime) against that target. Below it, a box to save a lesson to one of your areas (chips in their colours) |
@@ -103,6 +104,65 @@ in IST and the headline **"Got something?"** with a search button beside it (it 
 | Last show | (inline) | Venue, date, time on stage, crowd and stars, plus **Log a show** |
 
 <img src="screenshots/desktop-home.webp" alt="Home on desktop">
+
+## Noticing: `/noticing` and `/noticing/:noticingId`
+
+[NoticingLayout.tsx](../web/src/features/noticing/NoticingLayout.tsx), [NoticingPage.tsx](../web/src/features/noticing/NoticingPage.tsx),
+[useNoticingDraft.ts](../web/src/features/noticing/useNoticingDraft.ts), [NoticingDialog.tsx](../web/src/features/noticing/NoticingDialog.tsx),
+[TopicPicker.tsx](../web/src/features/noticing/TopicPicker.tsx), [AddToIt.tsx](../web/src/features/noticing/AddToIt.tsx),
+[MakeSomething.tsx](../web/src/features/noticing/MakeSomething.tsx), [DigPanel.tsx](../web/src/features/noticing/DigPanel.tsx),
+[Became.tsx](../web/src/features/noticing/Became.tsx), [NoticingLog.tsx](../web/src/features/noticing/NoticingLog.tsx),
+[noticingMeta.ts](../web/src/features/noticing/noticingMeta.ts), [TodayNoticing.tsx](../web/src/features/today/TodayNoticing.tsx) (Home).
+
+A noticing is the raw thing you caught, before it's an observation: "something really normal" is
+fine, and nothing is judged while you collect. The funnel is **noticing → observation → premise →
+joke**: an observation is the exact detail, in one line; a noticing can be a half-thought or a
+rant that grows over weeks. Each one is a page, like a note in Apple Notes: an optional title, the
+words, and no structure inside. Its colour is apricot.
+
+- **The list:** **New** opens New noticing (`?new=1`; the + button opens it too): what you
+  noticed, **Title (optional)**, **Topics** (none, the default, or several), **Star it**, then
+  save opens its page. Below are a search box (`?q=`) and **Topic** (`?topics=a,b`: tick as many as
+  you like, with counts; a noticing on any of them shows; **Any topic** clears it), **Star**
+  (Starred or Not starred, `?star=`), the sort (**Newest first**, **Oldest first**, **Recently
+  changed**, **Least recently changed**; `?sort=`) and **Clear**. Remembered for an hour like the
+  other lists. Each row: a star, the title (or the first line), two lines of the words, then its
+  topics, what it became ("1 observation · 1 premise") and the date it was noticed.
+- **A noticing:** the star and the **Log** button at the top, then the title ("Title
+  (optional)") as the headline, the topics as chips (× to take one off, **+ Topic** to tick more,
+  ending in New topic…), and the words in one growing box you edit anywhere. It saves 1.2 seconds
+  after you stop typing, and at once when you leave the page, switch apps or close the tab, so
+  closing it abruptly is a save. There are no timestamps on the page.
+- **Add to this:** a box under the words. Enter (or **Add**) puts what you typed on the end of the
+  page after a blank line and saves at once; Shift+Enter starts a new line.
+- **Make something:** **Observation: the exact detail**, **Premise: X is Y, because Z**,
+  **Self-contained joke** (type One-Liner) or **Topical joke** (type Topical). Each opens the usual
+  sheet, started with the words you selected on the page (or the title, or the first line) and the
+  page's first topic. What you save is linked back and listed under **Became**, each opening its page.
+- **Dig:** closed until you tap it. The thirteen questions from the Craft note "Finding premises"
+  (What is this really about? What's the unwritten rule? What are we all pretending? and the
+  rest), each with a one-line hint. Tap one and it goes on the end of the page with the cursor after
+  it, ready for your answer. It's how a plain noticing gets interrogated into a sharp observation.
+- **The log:** **See the log** (or the Log button) opens what changed, newest first, like a commit
+  log: **Noticed**, **Added to it** (with the words added), **Edited** (the page as it stood, folded)
+  and **Retitled**. Saves within ten minutes of each other count as one sitting, so typing doesn't
+  fill it. The log is read-only and kept off the page.
+- **Footer:** when it was noticed and last changed, **See the log**, and **Delete noticing** (to
+  the Trash after a confirm; what it became stays).
+- **Move to Noticing** (on an observation's page): opens the New noticing sheet as **Move to
+  Noticing**, already filled with the observation's words and its Notes, and its topic unless
+  that's Random. Edit it, then **Move it**: the noticing is saved, the jokes and premises that came
+  from the observation are linked to it, and the observation goes to the Trash for 30 days.
+
+<p>
+  <img src="screenshots/phone-noticing.webp" width="230" alt="The Noticing list on a phone">
+  <img src="screenshots/phone-noticing-page.webp" width="230" alt="A noticing on a phone">
+  <img src="screenshots/phone-noticing-dig.webp" width="230" alt="The Dig questions on a phone">
+  <img src="screenshots/phone-move-to-noticing.webp" width="230" alt="Move to Noticing on a phone">
+</p>
+<img src="screenshots/desktop-noticing.webp" alt="Noticing on desktop">
+<img src="screenshots/desktop-noticing-log.webp" alt="A noticing's log">
+<img src="screenshots/ipad-noticing.webp" width="420" alt="Noticing on an iPad">
 
 ## Activity: `/activity`
 
@@ -558,10 +618,11 @@ query is `?q=` in the URL. It's in the rail under Home, in More under **Find**, 
 [KindManager.tsx](../web/src/features/observations/KindManager.tsx),
 [ObservationBox.tsx](../web/src/features/observations/ObservationBox.tsx) (Home), [observationMeta.ts](../web/src/features/observations/observationMeta.ts).
 
-An observation always has a **topic**, from the same list as jokes and premises (Random until
+An observation is **the exact detail, in one line**: sharp enough to write from. The vaguer,
+earlier thing belongs in [Noticing](#noticing-noticing-and-noticingnoticingid). An observation always has a **topic**, from the same list as jokes and premises (Random until
 you pick another), and an optional **kind**: what sort of note it is, like "Set ideas" or "Questions".
 Most need no kind and are plain observations. It works like Premises: the list, with the one you
-open beside it on an iPad in landscape or a laptop, or as its own page on a phone (see SplitView). On a phone it's the other half of the **Ideas** tab, with the same **Observations | Premises** switch on top.
+open beside it on an iPad in landscape or a laptop, or as its own page on a phone (see SplitView). On a phone it's part of the **Ideas** tab, with the same **Noticing | Observations | Premises** switch on top.
 
 - **The list:** **New** opens New observation (`?new=1`; the + button opens it too): the words,
   **Topic** (Random, or the one you're filtered to) and **Kind (optional)**, then Save opens its page. Below are a search box
@@ -571,7 +632,7 @@ open beside it on an iPad in landscape or a laptop, or as its own page on a phon
   (an open New sheet isn't). Then how many there are; discarded observations are hidden, as on Premises and Jokes, with "· 3 discarded hidden **Show**" on that line (`?discarded=show`; **Hide** puts them away), and picking a status shows exactly that status. Each row: the words (three lines), then its topic, kind,
   what came from it ("1 joke · 1 premise · 1 brainstorm" or "Not used yet"), the date, its strength ticks and its status (none for a Draft).
 - **An observation:** the words, edited in place and saved on their own; **Topic** and
-  **Kind (optional)**, each ending in New topic… / New kind…; **Strength**, Unrated until you rate it, as on a joke; **Status**, the same four chips as a premise's (Draft to start); **Write a joke from it** and **Write a premise from it**
+  **Kind (optional)**, each ending in New topic… / New kind…; **Strength**, Unrated until you rate it, as on a joke; **Status**, the same four chips as a premise's (Draft to start); **Write a joke from it**, **Write a premise from it** and **Move to Noticing** (see [Noticing](#noticing-noticing-and-noticingnoticingid)); the first two
   open New joke or New premise on its topic with the setup (or take) empty and this observation
   already under **From observations**, so you write your own words with it in view; either new
   one is linked back when saved. A new joke also starts on the premise this observation already

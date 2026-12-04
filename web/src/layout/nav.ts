@@ -5,7 +5,7 @@
  * grouped by what you're doing.
  */
 import type { LucideIcon } from 'lucide-react'
-import { AudioLines, Lightbulb, CalendarCheck, GraduationCap, Eye, Home, ListChecks, ListOrdered, Mic, NotebookPen, PenLine, Search, StickyNote, Trash2 } from 'lucide-react'
+import { Antenna, AudioLines, Lightbulb, CalendarCheck, GraduationCap, Eye, Home, ListChecks, ListOrdered, Mic, NotebookPen, PenLine, Search, StickyNote, Trash2 } from 'lucide-react'
 
 export interface NavItem {
   to: string
@@ -23,7 +23,8 @@ const premises: NavItem = { to: '/premises', label: 'Premises', icon: Lightbulb,
 const activity: NavItem = { to: '/activity', label: 'Activity', icon: CalendarCheck, hint: 'Streaks, your calendar, the writing pulse and highlights' }
 const sets: NavItem = { to: '/sets', label: 'Sets', icon: ListOrdered, hint: 'Build a setlist and run it on stage' }
 const voice: NavItem = { to: '/voice', label: 'Voice notes', icon: AudioLines, hint: 'Record an idea out loud' }
-const observations: NavItem = { to: '/observations', label: 'Observations', icon: Eye, hint: "Things you noticed, before they're jokes" }
+const noticing: NavItem = { to: '/noticing', label: 'Noticing', icon: Antenna, hint: 'The raw thing you caught, before it’s an observation' }
+const observations: NavItem = { to: '/observations', label: 'Observations', icon: Eye, hint: 'The exact detail, in one line' }
 const brainstorm: NavItem = { to: '/brainstorm', label: 'Brainstorm', icon: PenLine, hint: 'Timed writing sessions' }
 const shows: NavItem = { to: '/shows', label: 'Shows', icon: Mic, hint: 'Log a mic and see how sets went' }
 const craft: NavItem = { to: '/craft', label: 'Craft', icon: GraduationCap, hint: 'What you know about doing stand-up' }
@@ -33,7 +34,7 @@ const search: NavItem = { to: '/search', label: 'Search', icon: Search, hint: 'F
 const trash: NavItem = { to: '/trash', label: 'Trash', icon: Trash2, hint: 'What you deleted, kept for 30 days' }
 
 /** The desktop rail, top to bottom. */
-export const NAV: NavItem[] = [home, search, jokes, premises, activity, observations, brainstorm, voice, sets, shows, craft, watchlist, analysis, trash]
+export const NAV: NavItem[] = [home, search, jokes, premises, activity, noticing, observations, brainstorm, voice, sets, shows, craft, watchlist, analysis, trash]
 
 /** Phone bottom bar: two either side of the + button. Right of it sit Ideas (see BottomBar) and More. */
 export const BAR_LEFT: NavItem[] = [home, jokes]

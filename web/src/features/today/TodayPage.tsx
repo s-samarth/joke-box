@@ -1,4 +1,4 @@
-/** Home brings voice and written capture together above the library and activity. */
+/** Home brings voice, noticing and written capture together above the library and activity. */
 import { Eye, Search } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
@@ -16,6 +16,7 @@ import { LibraryTiles } from './LibraryTiles'
 import { TodayActivity } from './TodayActivity'
 import { TodayBrainstorm } from './TodayBrainstorm'
 import { TodayCraft } from './TodayCraft'
+import { TodayNoticing } from './TodayNoticing'
 import { TodayStudy } from './TodayStudy'
 import { TodayVoice } from './TodayVoice'
 import { TopicFolders } from './TopicFolders'
@@ -52,6 +53,7 @@ export function TodayPage() {
         </Link>
       </div>
       <TodayVoice />
+      <TodayNoticing />
       <CaptureTabs tab={tab} onTab={setTab} />
       <LibraryTiles />
       <TodayActivity />

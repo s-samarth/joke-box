@@ -24,17 +24,19 @@ interface Props {
   topicId?: string | null
   /** The observations it's written from: shown under the take and linked when it's saved. */
   observationIds?: string[]
+  /** The take it starts with (written from a noticing). */
+  startTake?: string
   onCreated: (id: string) => void
 }
 
 const NONE: string[] = []
 
-export function NewPremiseDialog({ open, onOpenChange, topicId, observationIds = NONE, onCreated }: Props) {
+export function NewPremiseDialog({ open, onOpenChange, topicId, observationIds = NONE, startTake = '', onCreated }: Props) {
   const { data: topics = [] } = useTopics()
   const save = useSavePremise()
   const { toast } = useFeedback()
   const [topic, setTopic] = useState('')
-  const [take, setTake] = useState('')
+  const [take, setTake] = useState(startTake)
   const [notes, setNotes] = useState('')
   const [extra, setExtra] = useState('')
   const [linked, setLinked] = useState(observationIds)

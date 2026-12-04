@@ -18,6 +18,7 @@ import './api/premises'
 import './api/clusters'
 import './api/setFields'
 import './api/observationSaves'
+import './api/noticings'
 // Session ink kept on the device apart from the cache, read back at launch.
 import './api/sessionStore'
 import { App } from './App'

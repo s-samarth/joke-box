@@ -1,12 +1,12 @@
-"""The tools Claude sees for the notebook and for study: observations, voice notes, brainstorms,
-Craft notes and analyses. Each one reads, never writes. Loaded by server.py."""
+"""The tools Claude sees for the notebook and for study: noticings, observations, voice notes,
+brainstorms, Craft notes and analyses. Each one reads, never writes. Loaded by server.py."""
 
 from typing import Any
 
 from mcp.server.mcpserver import Image
 from mcp.types import TextContent
 
-from app.connector import brainstorm, notebook, study, voice
+from app.connector import brainstorm, notebook, noticing, study, voice
 from app.connector.base import READ, server
 from app.connector.identity import reading
 
@@ -35,6 +35,22 @@ def search_observations(
         return notebook.search_observations(
             db, user, query, topic, limit, kind, min_strength, status, offset
         )
+
+
+@server.tool(annotations=READ)
+def search_noticings(
+    query: str = "", topic: str = "", starred: bool | None = None, limit: int = 25, offset: int = 0
+) -> dict[str, Any]:
+    """Noticings: the raw things the comic caught in daily life, before they're observations
+    (an observation is the one sharp line with the exact detail; a noticing can be half a
+    thought, a rant, or a page added to over days). Most recently changed first. `title` is
+    optional (often empty); `text` is the whole page. `topics` are joke topics, none or several.
+    `starred` marks the ones the comic thinks have energy; pass starred=true for only those.
+    `observation_ids`, `premise_ids` and `joke_ids` are what came from it (all empty: not used
+    yet). Words match the title or the text.
+    At most 25 a call: when next_offset is set, call again with that offset for the rest."""
+    with reading() as (db, user):
+        return noticing.search_noticings(db, user, query, topic, starred, limit, offset)
 
 
 @server.tool(annotations=READ)

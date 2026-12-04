@@ -26,6 +26,15 @@ def test_notebook_and_study_tools(claude: tuple[TestClient, str]) -> None:
     # Each voice note's fields are checked in test_connector_voice.py.
     paged = {"total", "next_offset"}  # each of these four pages with offset / next_offset
     assert set(observations) == paged | {"observations"}
+    noticings = result(claude, "search_noticings", starred=True)
+    caught = items(noticings, "noticings")[0]
+    assert set(caught) == {"id", "title", "text", "topics", "starred", "noticed", "changed"} | {
+        "observation_ids",
+        "premise_ids",
+        "joke_ids",
+    }
+    assert (caught["topics"], len(caught["observation_ids"])) == (["Random"], 1)
+    assert set(noticings) == paged | {"noticings"}
     assert set(result(claude, "search_voice_notes")) == paged | {"voice_notes"}
     assert set(result(claude, "search_analyses")) == paged | {"analyses"}
     brainstorms = result(claude, "search_brainstorms")

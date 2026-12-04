@@ -24,6 +24,7 @@ import { useCapture } from '../capture/captureContext'
 import { NEW_TOPIC, useNewTopic } from '../jokes/useNewTopic'
 import { NewPremiseDialog } from '../premises/NewPremiseDialog'
 import { PLAIN } from './observationMeta'
+import { MoveToNoticing } from './MoveToNoticing'
 import { ObservationUses } from './ObservationUses'
 import { useNewKind } from './useNewKind'
 import { useObservationDraft } from './useObservationDraft'
@@ -90,6 +91,7 @@ function Editor({ observation }: { observation: Observation }) {
         <Button variant="tape" small icon={<Sparkles size={15} />}
           onClick={() => openCapture({ topicId: draft.topic_id ?? undefined, premiseId: onlyPremise, observationIds: [observation.id] })}>Write a joke from it</Button>
         <Button variant="plain" small icon={<Lightbulb size={15} />} onClick={() => setWritingPremise(true)}>Write a premise from it</Button>
+        <MoveToNoticing observation={observation} />
       </div>
 
       <NotesBox value={draft.extra_notes ?? ''} onChange={(extra_notes) => update({ extra_notes })} />

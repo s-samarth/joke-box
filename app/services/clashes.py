@@ -11,7 +11,15 @@ from typing import Any
 
 from fastapi import HTTPException
 
-from app.models import CraftNote, JokeCluster, Observation, Premise, Setlist, WritingSession
+from app.models import (
+    CraftNote,
+    JokeCluster,
+    Noticing,
+    Observation,
+    Premise,
+    Setlist,
+    WritingSession,
+)
 from app.schemas.notebook import WritingSessionIn
 from app.schemas.shows import SetlistIn, SetlistOut
 
@@ -20,6 +28,7 @@ SESSION_CLASH = "This session was changed on another device after you edited it.
 NOTE_CLASH = "This note was changed on another device after you edited it."
 OBSERVATION_CLASH = "This observation was changed on another device after you edited it."
 PREMISE_CLASH = "This premise was changed on another device after you edited it."
+NOTICING_CLASH = "This noticing was changed on another device after you edited it."
 
 
 def next_version(current: int, base: int | None, unchanged: Callable[[], bool], why: str) -> int:
@@ -80,7 +89,7 @@ def check_session(session: WritingSession, body: WritingSessionIn, data: dict[st
 
 
 def check_fields(
-    thing: CraftNote | Observation | Premise | JokeCluster,
+    thing: CraftNote | Observation | Premise | JokeCluster | Noticing,
     base: int | None,
     fields: dict[str, Any],
     why: str,

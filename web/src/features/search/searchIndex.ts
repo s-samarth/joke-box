@@ -3,6 +3,7 @@
  * (so it works offline). Handwriting isn't text, so a brainstorm is found by its title and typed
  * words only. Each hit links to where the item lives.
  */
+import type { Noticing } from '../../api/noticingTypes'
 import type { Premise } from '../../api/premises'
 import type {
   Analysis, Brainstorm, CraftNote, Joke, Observation, PerformanceLog, SessionSummary, Setlist, VoiceNote, WatchItem,
@@ -10,10 +11,12 @@ import type {
 import { hasAll, haystack, searchWords, snippet } from '../../lib/search'
 import { formatDate } from '../../lib/time'
 import { sessionName } from '../brainstorm/sessionMeta'
+import { previewOf, titleOf } from '../noticing/noticingMeta'
 
 export interface Lists {
   jokes?: Joke[]
   premises?: Premise[]
+  noticings?: Noticing[]
   observations?: Observation[]
   sessions?: SessionSummary[]
   rewrites?: Brainstorm[]
@@ -58,6 +61,7 @@ const KINDS: Kind<unknown>[] = [
     title: (j) => j.setup, body: (j) => [j.punchline, ...j.tag_lines, j.comments].join(' '), to: (j) => `/jokes/${j.id}`,
   }),
   kind<Premise>({ kind: 'Premises', items: (l) => l.premises, texts: (p) => [p.take, p.notes, p.extra_notes], title: (p) => p.take, body: (p) => [p.notes, p.extra_notes].filter(Boolean).join(' '), to: (p) => `/premises/${p.id}` }),
+  kind<Noticing>({ kind: 'Noticing', items: (l) => l.noticings, texts: (n) => [n.title, n.body], title: (n) => titleOf(n), body: (n) => previewOf(n), to: (n) => `/noticing/${n.id}` }),
   kind<Observation>({ kind: 'Observations', items: (l) => l.observations, texts: (o) => [o.text, o.extra_notes], title: (o) => o.text, body: (o) => o.extra_notes ?? '', to: (o) => `/observations/${o.id}` }),
   kind<SessionSummary>({
     kind: 'Brainstorms', items: (l) => l.sessions, texts: (s) => [s.title, s.content], title: (s) => sessionName(s), body: (s) => s.content, to: (s) => `/brainstorm/${s.id}`,

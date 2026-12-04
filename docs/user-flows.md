@@ -36,8 +36,15 @@ The journeys JokeBox is built around, step by step. Screen names link to [screen
    give it a title and hashtags while it uploads, then tap **Done** (or press Enter).
 3. Offline, the recording waits on the phone and uploads when you're back online.
 
-**Noticed something (observation):**
-1. Type it into "What did you notice?" on Home (the **Observation** tab, open when Home opens) or Observations. Under it, **Topic** files it under
+**Noticed something, not sharp yet (noticing):**
+1. Type it into "Noticed something?" on Home, under Voice notes, and press **Enter**. No title, no
+   topic, no judging: it's saved as a new noticing. To keep adding to one you've already started,
+   tap it under **Add to** first; Enter then puts the words on the end of that page.
+2. Later, open it on **Noticing**: give it a title if you like, tick topics, star the ones with
+   energy, and keep writing on the same page. It saves as you go and when you close it.
+
+**Noticed the exact detail (observation):**
+1. Type it into "The exact detail, in one line" on Home (the **Observation** tab, open when Home opens) or Observations. Under it, **Topic** files it under
    one of your joke topics and **Kind** marks a note that isn't a plain observation (an idea for a
    set, a question). Both stay picked for the next one. Leave Topic alone and it goes to Random;
    a topic made anywhere (Jokes, Premises, Observations) shows up in all three at once.
@@ -57,7 +64,23 @@ The journeys JokeBox is built around, step by step. Screen names link to [screen
    many observations, premises and jokes you wrote and your minutes on stage. Arrows page back
    through earlier months.
 
-## 3. Work an observation into a joke or premise
+## 3. Grow a noticing into something
+
+1. On **Noticing** (on a phone, **Ideas**, then **Noticing** on the switch), filter by **Topic**
+   (tick several) or **Star**, and sort by when it was noticed or last changed. Open one.
+2. Keep writing anywhere on the page, or type in **Add to this** and press Enter to put a new
+   thought on the end. Nothing on the page is timestamped; **See the log** shows what changed and
+   when, one entry per sitting.
+3. Stuck? Tap **Dig** and pick a question ("What's the unwritten rule?", "What are we all
+   pretending?"). It goes on the end of the page for you to answer.
+4. When a line is sharp, select it and tap **Make something**: **Observation**, **Premise**,
+   **Self-contained joke** or **Topical joke**. The sheet opens with those words; save, and it's
+   listed under **Became** on the noticing.
+5. An old observation that was really a noticing: open it and tap **Move to Noticing**. The sheet
+   is filled in from it; edit, then **Move it**. The observation goes to the Trash, and the jokes
+   and premises that came from it move with the words.
+
+## 3a. Work an observation into a joke or premise
 
 1. On **Observations**, pick a **Topic** to see what you've noticed about it, and open one.
 2. Tap **Write a joke from it** or **Write a premise from it**. The sheet opens on its topic with
