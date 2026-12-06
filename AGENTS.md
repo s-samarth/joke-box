@@ -7,7 +7,7 @@ missed. [docs/README.md](docs/README.md) lists every doc.
 | Working on | Read first |
 |---|---|
 | Noticing (the raw thing, before an observation) | [docs/screens.md#noticing-noticing-and-noticingnoticingid](docs/screens.md#noticing-noticing-and-noticingnoticingid), [docs/architecture.md](docs/architecture.md) (why a log per sitting) |
-| The Arena (topical headlines, attempts, notes, Choose) | [docs/screens.md#arena-arena-and-arenastoryid](docs/screens.md#arena-arena-and-arenastoryid), [docs/architecture.md](docs/architecture.md) (why attempts aren't jokes) |
+| The Arena (topical headlines, jokes, notes, Choose) | [docs/screens.md#arena-arena-arenastoryid-and-arenastoryiditemid](docs/screens.md#arena-arena-arenastoryid-and-arenastoryiditemid), [docs/architecture.md](docs/architecture.md) (why Arena jokes aren't library jokes) |
 | Screens and flows | [docs/screens.md](docs/screens.md), [docs/screens-perform.md](docs/screens-perform.md), [docs/user-flows.md](docs/user-flows.md) |
 | Sets (beats, gates, labels, checks) | [docs/sets.md](docs/sets.md): what each part means and why |
 | Models, migrations | [docs/data-model.md](docs/data-model.md) |

@@ -1,7 +1,7 @@
-"""The Topical Jokes Arena: headlines with the attempts and notes written under them.
+"""The Topical Jokes Arena: headlines with the jokes and notes written under them.
 
-Attempts are not jokes: nothing here touches the jokes table. Promoting an attempt is done by
-the app, which creates the joke through /api/jokes and then saves its id on the attempt.
+The jokes written here are topical tries, not library jokes: nothing here touches the jokes
+table, and they're never counted as jokes.
 """
 
 import uuid
@@ -13,7 +13,7 @@ from sqlalchemy import select
 from app.auth.deps import CurrentUser, DbSession, find_owned
 from app.models import ArenaStory
 from app.models.base import written_at
-from app.schemas.arena import ArenaIn, ArenaOut
+from app.schemas.arena import ArenaIn, ArenaItem, ArenaOut
 from app.services.clashes import ARENA_CLASH, check_fields
 from app.services.trash import move_to_trash
 
@@ -31,7 +31,18 @@ def list_stories(user: CurrentUser, db: DbSession) -> list[ArenaStory]:
     return list(db.scalars(query))
 
 
-def changes(body: ArenaIn) -> dict[str, Any]:
+def with_titles(items: list[ArenaItem], stored: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The items as saved. One sent without a title (an older app) keeps the title stored."""
+    titles = {str(i.get("id")): i.get("title", "") for i in stored}
+    saved = []
+    for item in items:
+        row = item.model_dump(mode="json")
+        row["title"] = (item.title if item.title is not None else titles.get(row["id"], "")).strip()
+        saved.append(row)
+    return saved
+
+
+def changes(body: ArenaIn, stored: list[dict[str, Any]]) -> dict[str, Any]:
     """The fields this save sets. One left out (an older app) keeps what's stored."""
     fields: dict[str, Any] = {}
     if body.headline is not None:
@@ -39,7 +50,7 @@ def changes(body: ArenaIn) -> dict[str, Any]:
     if body.link is not None:
         fields["link"] = body.link.strip()
     if body.items is not None:
-        fields["items"] = [i.model_dump(mode="json") for i in body.items]
+        fields["items"] = with_titles(body.items, stored)
     return fields
 
 
@@ -47,7 +58,7 @@ def changes(body: ArenaIn) -> dict[str, Any]:
 def put_story(story_id: uuid.UUID, body: ArenaIn, user: CurrentUser, db: DbSession) -> ArenaStory:
     """Create or update. The client picks the id, so a retried offline save never duplicates."""
     story = find_owned(db, ArenaStory, story_id, user)
-    fields = changes(body)
+    fields = changes(body, story.items if story else [])
     if story is None:
         if body.headline is None:
             raise HTTPException(422, "A new story needs a headline")

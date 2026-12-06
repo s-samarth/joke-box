@@ -1,6 +1,6 @@
 /**
  * Edit-in-place for one headline and everything under it, saved a moment after you stop typing
- * and at once on a click (a star, a cut, a new order), when you leave the page or put the app
+ * and at once on a click (a star, a new order, a new joke), when you leave the page or put the app
  * away. The whole story goes in each save, like a page.
  */
 import { useEffect, useRef, useState } from 'react'

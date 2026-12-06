@@ -57,11 +57,11 @@ def search_noticings(
 @server.tool(annotations=READ)
 def search_arena(query: str = "", limit: int = 25, offset: int = 0) -> dict[str, Any]:
     """The Topical Jokes Arena: news headlines the comic wrote topical jokes on, newest first.
-    Under each headline are `attempts` (tries at a topical joke) and `notes` (associations,
-    facts, things to check). Attempts are NOT jokes and never appear in search_jokes. They are
-    in the comic's ranked order: `rank` 1 is the best, cut ones come last with rank null.
-    `kept` marks the keepers; `joke_id` is set when an attempt was promoted to a real joke (read
-    it with get_jokes). A note's `fact_check` is null, "open" (still to check) or "done".
+    Under each headline are `attempts` (the comic's topical jokes on it, called jokes in the app)
+    and `notes` (associations, facts, things to check). Attempts are NOT library jokes and never
+    appear in search_jokes. They are in the comic's ranked order: `rank` 1 is the best. `kept`
+    marks the ones the comic starred. Each attempt and note has an optional `title` and its
+    `text`. A note's `fact_check` is null, "open" (still to check) or "done".
     `written` is when the headline was added: topical material goes stale in days.
     Words match the headline, attempts or notes.
     At most 25 a call: when next_offset is set, call again with that offset for the rest."""

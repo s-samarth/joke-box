@@ -1,89 +1,82 @@
 /**
- * Choose: the attempts two at a time, under the headline, and you pick the funnier one. Not the
- * default way to rank: you open it on purpose, on a choosing day, and say both out loud first.
- * Which side each one shows on is random, so neither side wins by habit. At the end you see the
- * new order, and keep it or not. Arrow keys pick on a keyboard; Space is "Too close".
+ * Choose: picked on a choosing day, not while writing. Two steps, like a head writer going
+ * through the pile:
+ *
+ * 1. Pick: every joke, whole, as a card. Tap the ones that go in; a picked card is outlined in
+ *    tape with a tick, and tapping again unpicks it. Nothing moves or disappears while you pick.
+ *    The ones already starred start picked.
+ * 2. Order: just the picked ones, to drag into the order you'd do them.
+ *
+ * Done puts the picks at the top in that order, starred, and the rest below them unstarred
+ * (arenaMeta.applyChoice). Cancel changes nothing.
  */
-import { useEffect, useState } from 'react'
+import { Check } from 'lucide-react'
+import { useState } from 'react'
 import type { ArenaItem } from '../../api/arenaTypes'
 import { Button } from '../../components/ui/Button'
 import { Modal } from '../../components/ui/Modal'
-import { finalOrder, isDone, matchup, pick, roundsFor, startDuel, type Duel } from './duel'
+import { SortableList } from '../../components/ui/SortableList'
+import { itemPreview, itemTitle } from './arenaMeta'
 
 interface Props {
   headline: string
-  /** The attempts to rank, in their current order. */
-  attempts: ArenaItem[]
+  /** The jokes, in their current order. */
+  jokes: ArenaItem[]
   onClose: () => void
-  /** The new order, best first. */
-  onDone: (ids: string[]) => void
+  /** The picked jokes, best first. */
+  onDone: (picked: string[]) => void
 }
 
-export function ChooseMode({ headline, attempts, onClose, onDone }: Props) {
-  const [duel, setDuel] = useState<Duel>(() => startDuel(attempts.map((a) => a.id)))
-  const [flip, setFlip] = useState(() => Math.random() < 0.5)
-  const text = (id: string) => attempts.find((a) => a.id === id)?.text.trim() ?? ''
-  const pair = matchup(duel)
-  const total = roundsFor(attempts.length)
-  const choose = (challengerWins: boolean) => {
-    setDuel((d) => pick(d, challengerWins))
-    setFlip(Math.random() < 0.5)
-  }
-  const [left, right] = pair ? (flip ? [pair.holder, pair.challenger] : [pair.challenger, pair.holder]) : ['', '']
-  const pickSide = (id: string) => pair && choose(id === pair.challenger)
+export function ChooseMode({ headline, jokes, onClose, onDone }: Props) {
+  const [picked, setPicked] = useState<string[]>(() => jokes.filter((j) => j.keep).map((j) => j.id))
+  const [step, setStep] = useState<'pick' | 'order'>('pick')
+  const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]))
+  const ordered = jokes.filter((j) => picked.includes(j.id)).sort((a, b) => picked.indexOf(a.id) - picked.indexOf(b.id))
 
-  useEffect(() => {
-    if (!pair) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowLeft') pickSide(left)
-      else if (e.key === 'ArrowRight') pickSide(right)
-      else if (e.key === ' ') choose(false)
-      else return
-      e.preventDefault()
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  })
-
-  const card = (id: string, label: string) => (
-    <button type="button" onClick={() => pickSide(id)} aria-label={`${label}: ${text(id)}`}
-      className="flex min-h-36 flex-1 flex-col justify-between gap-4 rounded-xl bg-ink-3 p-4 text-left text-[17px] leading-snug ring-1 ring-rule transition-colors hover:ring-flare focus-visible:ring-flare">
-      <span className="whitespace-pre-wrap">{text(id)}</span>
-      <span className="text-sm font-semibold text-flare">{label}</span>
-    </button>
+  const footer = step === 'pick' ? (
+    <div className="flex w-full items-center justify-between gap-2">
+      <span className="text-sm text-dim">{picked.length} of {jokes.length} picked</span>
+      <span className="flex gap-2">
+        <Button variant="quiet" onClick={onClose}>Cancel</Button>
+        <Button variant="tape" disabled={picked.length === 0} onClick={() => setStep('order')}>Next: order them</Button>
+      </span>
+    </div>
+  ) : (
+    <div className="flex w-full items-center justify-between gap-2">
+      <Button variant="quiet" onClick={() => setStep('pick')}>Back</Button>
+      <Button variant="tape" onClick={() => onDone(ordered.map((j) => j.id))}>Done</Button>
+    </div>
   )
 
   return (
-    <Modal open onOpenChange={(o) => !o && onClose()} title={isDone(duel) ? 'Your order' : 'Choose'} wide
-      description={isDone(duel) ? `${duel.rounds} picks.` : 'Say both out loud, then pick the funnier one.'}>
-      <div className="rounded-lg border-l-4 border-flare bg-ink-2 px-3 py-2 font-semibold leading-snug">{headline}</div>
-      {pair ? (
-        <>
-          <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-ink-4" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={duel.rounds}>
-            <div className="h-full bg-flare" style={{ width: `${Math.min(100, (duel.rounds / Math.max(total, 1)) * 100)}%` }} />
-          </div>
-          <div className="mt-4 flex flex-col items-stretch gap-3 sm:flex-row">
-            {card(left, 'This one')}
-            <span aria-hidden className="headline self-center text-2xl text-flare">vs</span>
-            {card(right, 'This one')}
-          </div>
-          <div className="mt-4 flex justify-between gap-2">
-            <Button variant="quiet" small onClick={onClose}>Stop</Button>
-            <Button variant="plain" small onClick={() => choose(false)}>Too close</Button>
-          </div>
-        </>
+    <Modal open onOpenChange={(o) => !o && onClose()} wide footer={footer} title={step === 'pick' ? 'Pick the ones that go in' : 'Put them in order'}
+      description={step === 'pick' ? 'Read each one out loud. Tap the ones you’d do; tap again to take one out.' : 'Drag them into the order you’d do them, best first. The rest stay below, unstarred.'}>
+      <p className="line-clamp-2 border-l-4 border-flare pl-3 text-sm font-semibold">{headline}</p>
+      {step === 'pick' ? (
+        <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+          {jokes.map((j) => {
+            const on = picked.includes(j.id)
+            return (
+              <li key={j.id}>
+                <button type="button" aria-pressed={on} onClick={() => toggle(j.id)}
+                  className={`relative flex h-full w-full flex-col rounded-xl p-3.5 pr-11 text-left leading-snug ring-2 transition-colors ${on ? 'bg-tape/10 ring-tape' : 'bg-ink-3 ring-transparent hover:ring-rule-strong'}`}>
+                  <span className={`absolute top-3 right-3 inline-flex size-6 items-center justify-center rounded-full ${on ? 'bg-tape text-tape-ink' : 'ring-2 ring-faint/60'}`}>{on && <Check size={15} strokeWidth={3} />}</span>
+                  <span className="font-semibold">{itemTitle(j)}</span>
+                  {itemPreview(j) && <span className="mt-1 text-sm whitespace-pre-line text-dim">{itemPreview(j)}</span>}
+                </button>
+              </li>
+            )
+          })}
+        </ul>
       ) : (
-        <>
-          <ol className="mt-4 space-y-2">
-            {finalOrder(duel).map((id, n) => (
-              <li key={id} className="flex gap-3 rounded-lg bg-ink-3 px-3 py-2 leading-snug"><span className="font-bold text-tape tabular">{n + 1}</span><span className="whitespace-pre-wrap">{text(id)}</span></li>
-            ))}
-          </ol>
-          <div className="mt-4 flex flex-wrap justify-end gap-2">
-            <Button variant="quiet" small onClick={onClose}>Keep the old order</Button>
-            <Button variant="tape" small onClick={() => onDone(finalOrder(duel))}>Use this order</Button>
-          </div>
-        </>
+        <SortableList items={ordered} label={(j) => itemTitle(j).slice(0, 40)} className="mt-4 space-y-2" onReorder={setPicked}>
+          {(j) => (
+            <div className="flex gap-3 rounded-lg bg-ink-3 px-3 py-2.5 leading-snug">
+              <span className="font-bold text-tape tabular">{ordered.indexOf(j) + 1}</span>
+              <span className="min-w-0"><span className="font-semibold">{itemTitle(j)}</span>{itemPreview(j) && <span className="mt-0.5 line-clamp-2 block text-sm text-dim">{itemPreview(j)}</span>}</span>
+            </div>
+          )}
+        </SortableList>
       )}
     </Modal>
   )

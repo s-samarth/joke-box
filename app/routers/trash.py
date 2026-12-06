@@ -79,7 +79,7 @@ def describe(row: Trashable, found: Lookups) -> tuple[str, str] | None:
             tries = sum(1 for i in row.items or [] if i.get("kind") == "joke")
             return first_line(
                 row.headline, "Untitled headline"
-            ), f"{tries} attempt{'s' * (tries != 1)}"
+            ), f"{tries} topical joke{'s' * (tries != 1)}"
         case Observation():
             return first_line(row.text, "Empty observation"), ""
         case WritingSession():

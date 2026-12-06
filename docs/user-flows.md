@@ -84,19 +84,18 @@ The journeys JokeBox is built around, step by step. Screen names link to [screen
 
 ## 3b. Write topical jokes on today's headline (the Arena)
 
-1. On **Arena** (on a phone, **More**, then **Arena**), tap **Headline**. Write the news in one
-   plain sentence, add the link if you have it, and **Start writing**.
-2. Three empty boxes wait. Write an attempt in each, bad ones too; **+ Attempt** adds more.
-   Anything that isn't an attempt (the handles and their associations, a fact from further down
-   the story, the point) goes in **Notes**, beside the attempts (on a phone, the **Notes** side of
-   the switch). Mark a shaky fact with ⋯ **Fact to check**, and tick it once checked.
-3. Drag attempts into order and star the keepers. Cut the dead ones: they sink below, struck
-   through, and can come back.
-4. On a choosing day, tap **Choose**: pick the funnier of two, again and again, then **Use this
-   order**.
-5. For a keeper that works without the headline, ⋯ **Promote to a joke**: the New joke sheet
-   opens with its words and type Topical. Only now is it a joke, in Jokes and the counts; the
-   attempt shows **In Jokes**.
+1. On **Arena** (on a phone, **More**, then **Arena**), tap **New headline**. Write the news in
+   one plain sentence, add the link if you have it, and **Start writing**.
+2. Tap **+ Joke**: it opens as its own page. Give it a title if you like, and write it out, as
+   many lines as it takes. Back on the headline, **+ Joke** again for the next one, bad ones too.
+   Anything that isn't a joke (the handles and their associations, a fact from further down the
+   story, the point) goes in **Notes** with **+ Note**, beside the jokes (on a phone, the
+   **Notes** side of the switch). Mark a shaky fact **Fact to check**, and tick it once checked.
+3. Drag jokes into order and star the keepers.
+4. On a choosing day, tap **Choose**: tick the ones that go in, **Next: order them**, drag them
+   into order, **Done**. They're starred, at the top in that order.
+5. A keeper that works without the headline goes into Jokes by hand: Arena jokes never count as
+   jokes on their own.
 
 ## 3a. Work an observation into a joke or premise
 
