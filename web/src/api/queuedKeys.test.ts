@@ -16,6 +16,7 @@ import './premises'
 import './clusters'
 import './observationSaves'
 import './noticings'
+import './arena'
 import './setFields'
 
 /** Every key ever shipped for a queued save. Add new ones; never remove or rename one. */
@@ -26,6 +27,7 @@ const SHIPPED = [
   'brainstorm-version/delete', 'voice/save', 'voice/delete', 'trash/restore', 'trash/erase', 'trash/empty',
   'board/save', 'board/tidy', 'premise/save', 'premise/delete', 'cluster/save', 'cluster/delete',
   'observation/link', 'set-fields/save', 'noticing/save', 'noticing/delete', 'noticing/link',
+  'arena/save', 'arena/delete',
 ]
 
 describe('saves waiting on phones', () => {

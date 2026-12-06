@@ -9,7 +9,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
 from tests.connector_auth import content, items, result
-from tests.connector_fields import LONG
+from tests.connector_fields import ARENA_ATTEMPT, ARENA_NOTE, ARENA_STORY, LONG
 from tests.connector_world import full_jokebox
 
 
@@ -35,6 +35,16 @@ def test_notebook_and_study_tools(claude: tuple[TestClient, str]) -> None:
     }
     assert (caught["topics"], len(caught["observation_ids"])) == (["Random"], 1)
     assert set(noticings) == paged | {"noticings"}
+    arena = result(claude, "search_arena", query="honk")
+    assert set(arena) == paged | {"stories"}
+    story = items(arena, "stories")[0]
+    assert set(story) == ARENA_STORY
+    assert all(set(a) == ARENA_ATTEMPT for a in items(story, "attempts"))
+    assert set(items(story, "notes")[0]) == ARENA_NOTE
+    best, cut = story["attempts"]  # ranked order: the cut one goes last, unranked
+    assert (best["rank"], best["kept"], bool(best["joke_id"])) == (1, True, True)
+    assert (cut["rank"], cut["cut"]) == (None, True)
+    assert story["notes"][0]["fact_check"] == "open"
     assert set(result(claude, "search_voice_notes")) == paged | {"voice_notes"}
     assert set(result(claude, "search_analyses")) == paged | {"analyses"}
     brainstorms = result(claude, "search_brainstorms")

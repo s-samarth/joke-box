@@ -22,6 +22,7 @@ from app.connector.origins import voice_notes_behind
 from app.connector.show_record import EMPTY, records
 from app.connector.text import clip, matches, same_name
 from app.models import (
+    ArenaStory,
     CraftArea,
     CraftNote,
     Joke,
@@ -74,6 +75,7 @@ def overview(db: Session, user: User) -> dict[str, Any]:
         "sets": count(db, Setlist, user),
         "shows_logged": count(db, PerformanceLog, user),
         "noticings": count(db, Noticing, user),
+        "arena_stories": count(db, ArenaStory, user),
         "observations": count(db, Observation, user),
         "craft_areas": [{"name": a.name, "notes": notes_per_area.get(a.id, 0)} for a in areas],
         "statuses": list(db.scalars(select(Status.name).where(Status.user_id == user.id))),

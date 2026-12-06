@@ -27,6 +27,7 @@ block, so every token is also a utility class (`bg-ink-2`, `text-tape`, `ring-ru
 | `sky` | `#9db4ff` | A gate in a set (the joke and what it guards); premises on the Activity calendar |
 | `orchid` | `#e7a3e0` | Observations on the Activity calendar; crowd work in a set (its heading and outline) |
 | `apricot` | `#ff9e80` | Noticing: the Home box's edge, its tile dot and **Make something** |
+| `flare` | `#ff8fa3` | The Arena: the headline's edge, the selected filter and **Choose** |
 | `teal` | `#6fd6d0` | A loose joke in a set: it keeps its number, only marked as flexible. Locked jokes are `tape` |
 | `leaf` | `#6fe86a` | A premise block in a set: its outline (thick on the left), heading and take. Bright, as vivid as the joke yellow. Greener than `teal` and `ok`, so it never reads as a loose joke |
 | `bridge` | `#4f5461` | A bridge in a set (lines between jokes or blocks): a grey box with white text. Grey, so it never reads as a joke, a premise or crowd work |

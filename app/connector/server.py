@@ -19,8 +19,8 @@ from app.connector.log_show import when
 @server.tool(annotations=READ)
 def jokebox_overview() -> dict[str, Any]:
     """What's in JokeBox: topics and subtopics with joke counts, how many premises, clusters,
-    sets, shows, noticings and observations there are, the Craft areas, and the statuses and
-    types in use."""
+    sets, shows, noticings, observations and Arena stories (topical headlines, see search_arena)
+    there are, the Craft areas, and the statuses and types in use."""
     with reading() as (db, user):
         return library.overview(db, user)
 

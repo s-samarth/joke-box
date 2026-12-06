@@ -168,6 +168,59 @@ words, and no structure inside. Its colour is apricot.
 <img src="screenshots/desktop-noticing-log.webp" alt="A noticing's log">
 <img src="screenshots/ipad-noticing.webp" width="420" alt="Noticing on an iPad">
 
+## Arena: `/arena` and `/arena/:storyId`
+
+[ArenaLayout.tsx](../web/src/features/arena/ArenaLayout.tsx), [ArenaPage.tsx](../web/src/features/arena/ArenaPage.tsx),
+[HeadlineCard.tsx](../web/src/features/arena/HeadlineCard.tsx), [AttemptList.tsx](../web/src/features/arena/AttemptList.tsx),
+[AttemptCard.tsx](../web/src/features/arena/AttemptCard.tsx), [NotesPanel.tsx](../web/src/features/arena/NotesPanel.tsx),
+[ChooseMode.tsx](../web/src/features/arena/ChooseMode.tsx), [NewHeadlineDialog.tsx](../web/src/features/arena/NewHeadlineDialog.tsx),
+[useArenaDraft.ts](../web/src/features/arena/useArenaDraft.ts), [arenaMeta.ts](../web/src/features/arena/arenaMeta.ts),
+[duel.ts](../web/src/features/arena/duel.ts).
+
+The Topical Jokes Arena: a news headline, then loose space to write topical attempts at it, and
+notes beside them. **Attempts are not jokes.** They never show in Jokes, sets, the joke count,
+Activity or the writing pulse. One becomes a joke only when you promote it. Its colour is flare
+(pink-red), on the headline's edge, the rail mark and **Choose**.
+
+- **The list:** **Headline** opens New headline (`?new=1`; the + button opens it too on this
+  screen): the headline (one plain sentence; Enter saves) and an optional link. **Start writing**
+  opens it with three empty attempt boxes. Below are a search box over headlines, attempts and
+  notes (`?q=`), and **All**, **Today**, **Has keepers**, **Facts to check** (`?show=`). Each row:
+  the headline, "5 attempts · 2 kept · 1 in Jokes · 3 notes", facts still to check in amber, and
+  how old it is (**today** in green, then **yesterday** and **2 days old** in amber, older in grey:
+  topical is same day or never). Newest first.
+- **A headline:** the headline card on top (edited in place, with the link, its age and written /
+  kept), then **Attempts** and **Notes**: side by side on an iPad or a laptop (notes in a column on
+  the right), and on a phone behind an **Attempts | Notes** switch. It saves a second after you
+  stop typing, and at once on a click or when you leave.
+- **Attempts:** numbered boxes in ranked order. Drag a grip to move one; the number is its rank.
+  The star marks a keeper. **+ Attempt** adds a box at the end of the ranking. The ⋯ menu: **Cut
+  it** (it sinks below, struck through, under "1 cut · show", and **Bring it back** puts it at the
+  end of the ranking), **Make it a note**, **Promote to a joke** and **Delete**.
+- **Promote to a joke:** opens the usual New joke sheet with the attempt's words and type
+  Topical. Once saved, the attempt is starred and shows **In Jokes**, linking to the joke.
+- **Notes:** associations, facts from further down the story, the point, anything. They look like
+  margin notes (a dotted rule, quieter type, no box), and are never numbered, starred or chosen
+  between. ⋯ **Fact to check** gives a note an amber ? until you tap it, which turns it into a
+  green tick. **Try as an attempt** moves a note to the end of the attempts.
+- **Choose:** not the default way to rank: you open it on purpose, once two attempts have words.
+  Two attempts sit side by side under the headline (stacked on a phone), on random sides, and you
+  tap the funnier one (← and → on a keyboard; **Too close**, or Space, keeps their order). It's
+  binary insertion, so ten attempts take at most 25 picks, not 45. At the end, **Your order**
+  shows the result: **Use this order** or **Keep the old order**. Cut attempts and empty boxes
+  aren't in it.
+- **Footer:** when it was added and changed, and **Delete headline** (to the Trash with its
+  attempts and notes; promoted jokes stay).
+
+<p>
+  <img src="screenshots/phone-arena-attempts.webp" width="230" alt="A headline's attempts on a phone">
+  <img src="screenshots/phone-arena-notes.webp" width="230" alt="A headline's notes on a phone">
+  <img src="screenshots/phone-arena-choose.webp" width="230" alt="Choose on a phone">
+</p>
+<img src="screenshots/desktop-arena-headline.webp" alt="A headline in the Arena on desktop">
+<img src="screenshots/desktop-arena-choose.webp" alt="Choose on desktop">
+<img src="screenshots/ipad-arena.webp" width="420" alt="The Arena list on an iPad">
+
 ## Activity: `/activity`
 
 [ActivityPage.tsx](../web/src/features/daily/ActivityPage.tsx), [activity.ts](../web/src/features/daily/activity.ts),

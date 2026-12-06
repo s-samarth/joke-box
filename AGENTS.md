@@ -7,6 +7,7 @@ missed. [docs/README.md](docs/README.md) lists every doc.
 | Working on | Read first |
 |---|---|
 | Noticing (the raw thing, before an observation) | [docs/screens.md#noticing-noticing-and-noticingnoticingid](docs/screens.md#noticing-noticing-and-noticingnoticingid), [docs/architecture.md](docs/architecture.md) (why a log per sitting) |
+| The Arena (topical headlines, attempts, notes, Choose) | [docs/screens.md#arena-arena-and-arenastoryid](docs/screens.md#arena-arena-and-arenastoryid), [docs/architecture.md](docs/architecture.md) (why attempts aren't jokes) |
 | Screens and flows | [docs/screens.md](docs/screens.md), [docs/screens-perform.md](docs/screens-perform.md), [docs/user-flows.md](docs/user-flows.md) |
 | Sets (beats, gates, labels, checks) | [docs/sets.md](docs/sets.md): what each part means and why |
 | Models, migrations | [docs/data-model.md](docs/data-model.md) |
@@ -51,14 +52,14 @@ It runs on Vercel's free Hobby plan, and the comic uses it every day.
 
 ## The Claude connector (`app/connector/`)
 
-Claude reads JokeBox through an MCP server at `/mcp`: 19 read-only tools over jokes, clusters,
-premises, sets, shows, noticings, observations, voice notes, brainstorms, Craft notes, analyses and the writing pulse,
+Claude reads JokeBox through an MCP server at `/mcp`: 20 read-only tools over jokes, clusters,
+premises, sets, shows, noticings, the Arena, observations, voice notes, brainstorms, Craft notes, analyses and the writing pulse,
 plus `log_show`, which set-review uses to log a reviewed show. The tools read the models
 directly, so a model change can break them, and Claude only finds out mid-conversation.
 
 - **Change a model, check the connector in the same change.** Renaming, moving or removing a
   field on `Joke`, `Premise`, `Setlist`, `PerformanceLog`, `PerformanceJoke`, `ShowReview`,
-  `Noticing`, `Observation`, `ObservationTopic`, `VoiceNote`, `WritingSession`, `Brainstorm`, `CraftNote`,
+  `Noticing`, `ArenaStory`, `Observation`, `ObservationTopic`, `VoiceNote`, `WritingSession`, `Brainstorm`, `CraftNote`,
   `CraftArea`, `Analysis`, `WatchItem`, `JokeCluster`, `Topic`, `Subtopic`, `Status` or
   `JokeType` means updating `app/connector/`.
 - **`tests/test_connector_contract.py` and `test_connector_contract_notebook.py` must pass.**

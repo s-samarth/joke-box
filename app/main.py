@@ -13,6 +13,7 @@ from app.connector import lazy as connector
 from app.packed import UnpackRequests
 from app.routers import (
     analyses,
+    arena,
     batch,
     clusters,
     connections,
@@ -96,6 +97,7 @@ def create_app() -> FastAPI:
         shows,
         venues,
         noticings,
+        arena,
         observations,
         sessions,
         voice,

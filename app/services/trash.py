@@ -19,6 +19,7 @@ from sqlalchemy.orm.exc import StaleDataError
 
 from app.models import (
     Analysis,
+    ArenaStory,
     Brainstorm,
     CraftNote,
     Joke,
@@ -46,6 +47,7 @@ KINDS: dict[str, type[Trashable]] = {
     "rewrites": Brainstorm,
     "premises": Premise,
     "noticings": Noticing,
+    "arena": ArenaStory,
     "observations": Observation,
     "brainstorms": WritingSession,
     "voice-notes": VoiceNote,

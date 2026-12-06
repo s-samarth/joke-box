@@ -1,4 +1,5 @@
-"""The tools Claude sees for the notebook and for study: noticings, observations, voice notes,
+"""The tools Claude sees for the notebook and for study: noticings, observations, the Arena,
+voice notes,
 brainstorms, Craft notes and analyses. Each one reads, never writes. Loaded by server.py."""
 
 from typing import Any
@@ -6,7 +7,7 @@ from typing import Any
 from mcp.server.mcpserver import Image
 from mcp.types import TextContent
 
-from app.connector import brainstorm, notebook, noticing, study, voice
+from app.connector import arena, brainstorm, notebook, noticing, study, voice
 from app.connector.base import READ, server
 from app.connector.identity import reading
 
@@ -51,6 +52,21 @@ def search_noticings(
     At most 25 a call: when next_offset is set, call again with that offset for the rest."""
     with reading() as (db, user):
         return noticing.search_noticings(db, user, query, topic, starred, limit, offset)
+
+
+@server.tool(annotations=READ)
+def search_arena(query: str = "", limit: int = 25, offset: int = 0) -> dict[str, Any]:
+    """The Topical Jokes Arena: news headlines the comic wrote topical jokes on, newest first.
+    Under each headline are `attempts` (tries at a topical joke) and `notes` (associations,
+    facts, things to check). Attempts are NOT jokes and never appear in search_jokes. They are
+    in the comic's ranked order: `rank` 1 is the best, cut ones come last with rank null.
+    `kept` marks the keepers; `joke_id` is set when an attempt was promoted to a real joke (read
+    it with get_jokes). A note's `fact_check` is null, "open" (still to check) or "done".
+    `written` is when the headline was added: topical material goes stale in days.
+    Words match the headline, attempts or notes.
+    At most 25 a call: when next_offset is set, call again with that offset for the rest."""
+    with reading() as (db, user):
+        return arena.search_arena(db, user, query, limit, offset)
 
 
 @server.tool(annotations=READ)

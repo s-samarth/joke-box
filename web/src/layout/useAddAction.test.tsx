@@ -27,7 +27,7 @@ describe('the + button', () => {
 
 describe('the screen order', () => {
   it('lists the rail in the order an idea travels, then the rest', () => {
-    expect(NAV.map((n) => n.label).slice(0, 11)).toEqual(['Home', 'Search', 'Noticing', 'Observations', 'Premises', 'Jokes', 'Sets', 'Shows', 'Activity', 'Craft', 'Voice notes'])
+    expect(NAV.map((n) => n.label).slice(0, 11)).toEqual(['Home', 'Search', 'Noticing', 'Observations', 'Premises', 'Jokes', 'Arena', 'Sets', 'Shows', 'Activity', 'Craft'])
   })
 
   it('keeps the groups of the More sheet in the rail order', () => {

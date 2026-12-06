@@ -82,6 +82,22 @@ The journeys JokeBox is built around, step by step. Screen names link to [screen
    is filled in from it; edit, then **Move it**. The observation goes to the Trash, and the jokes
    and premises that came from it move with the words.
 
+## 3b. Write topical jokes on today's headline (the Arena)
+
+1. On **Arena** (on a phone, **More**, then **Arena**), tap **Headline**. Write the news in one
+   plain sentence, add the link if you have it, and **Start writing**.
+2. Three empty boxes wait. Write an attempt in each, bad ones too; **+ Attempt** adds more.
+   Anything that isn't an attempt (the handles and their associations, a fact from further down
+   the story, the point) goes in **Notes**, beside the attempts (on a phone, the **Notes** side of
+   the switch). Mark a shaky fact with ⋯ **Fact to check**, and tick it once checked.
+3. Drag attempts into order and star the keepers. Cut the dead ones: they sink below, struck
+   through, and can come back.
+4. On a choosing day, tap **Choose**: pick the funnier of two, again and again, then **Use this
+   order**.
+5. For a keeper that works without the headline, ⋯ **Promote to a joke**: the New joke sheet
+   opens with its words and type Topical. Only now is it a joke, in Jokes and the counts; the
+   attempt shows **In Jokes**.
+
 ## 3a. Work an observation into a joke or premise
 
 1. On **Observations**, pick a **Topic** to see what you've noticed about it, and open one.

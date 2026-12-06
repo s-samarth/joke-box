@@ -32,6 +32,8 @@ const SessionPage = named(() => import('./features/brainstorm/SessionPage'), 'Se
 const NoticingLayout = named(() => import('./features/noticing/NoticingLayout'), 'NoticingLayout')
 const NoNoticingSelected = named(() => import('./features/noticing/NoticingLayout'), 'NoNoticingSelected')
 const NoticingPage = named(() => import('./features/noticing/NoticingPage'), 'NoticingPage')
+const ArenaLayout = named(() => import('./features/arena/ArenaLayout'), 'ArenaLayout')
+const ArenaPage = named(() => import('./features/arena/ArenaPage'), 'ArenaPage')
 const ObservationsLayout = named(() => import('./features/observations/ObservationsLayout'), 'ObservationsLayout')
 const NoObservationSelected = named(() => import('./features/observations/ObservationsLayout'), 'NoObservationSelected')
 const ObservationPage = named(() => import('./features/observations/ObservationPage'), 'ObservationPage')
@@ -84,6 +86,8 @@ export function App() {
             <Route index element={<NoNoticingSelected />} />
             <Route path=":noticingId" element={<NoticingPage />} />
           </Route>
+          <Route path="arena" element={<ArenaLayout />} />
+          <Route path="arena/:storyId" element={<ArenaPage />} />
           <Route path="observations" element={<ObservationsLayout />}>
             <Route index element={<NoObservationSelected />} />
             <Route path=":observationId" element={<ObservationPage />} />

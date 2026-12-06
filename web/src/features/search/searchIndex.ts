@@ -3,6 +3,7 @@
  * (so it works offline). Handwriting isn't text, so a brainstorm is found by its title and typed
  * words only. Each hit links to where the item lives.
  */
+import type { ArenaStory } from '../../api/arenaTypes'
 import type { Noticing } from '../../api/noticingTypes'
 import type { Premise } from '../../api/premises'
 import type {
@@ -17,6 +18,7 @@ export interface Lists {
   jokes?: Joke[]
   premises?: Premise[]
   noticings?: Noticing[]
+  arena?: ArenaStory[]
   observations?: Observation[]
   sessions?: SessionSummary[]
   rewrites?: Brainstorm[]
@@ -62,6 +64,7 @@ const KINDS: Kind<unknown>[] = [
   }),
   kind<Premise>({ kind: 'Premises', items: (l) => l.premises, texts: (p) => [p.take, p.notes, p.extra_notes], title: (p) => p.take, body: (p) => [p.notes, p.extra_notes].filter(Boolean).join(' '), to: (p) => `/premises/${p.id}` }),
   kind<Noticing>({ kind: 'Noticing', items: (l) => l.noticings, texts: (n) => [n.title, n.body], title: (n) => titleOf(n), body: (n) => previewOf(n), to: (n) => `/noticing/${n.id}` }),
+  kind<ArenaStory>({ kind: 'Arena', items: (l) => l.arena, texts: (s) => [s.headline, ...s.items.map((i) => i.text)], title: (s) => s.headline, body: (s) => s.items.map((i) => i.text).join(' · '), to: (s) => `/arena/${s.id}` }),
   kind<Observation>({ kind: 'Observations', items: (l) => l.observations, texts: (o) => [o.text, o.extra_notes], title: (o) => o.text, body: (o) => o.extra_notes ?? '', to: (o) => `/observations/${o.id}` }),
   kind<SessionSummary>({
     kind: 'Brainstorms', items: (l) => l.sessions, texts: (s) => [s.title, s.content], title: (s) => sessionName(s), body: (s) => s.content, to: (s) => `/brainstorm/${s.id}`,
