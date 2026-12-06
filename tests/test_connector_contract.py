@@ -40,6 +40,7 @@ def test_library_tools(claude: tuple[TestClient, str]) -> None:
         "sets",
         "shows_logged",
         "noticings",
+        "arena_stories",
         "observations",
         "craft_areas",
         "statuses",

@@ -4,6 +4,8 @@ The comedy-writer skill is written against these names: change one only on purpo
 with the tool table in docs/api.md.
 """
 
+import uuid
+
 # A Craft note's or an analysis's body, in parts when it's long.
 LONG = {"body", "body_length", "more_from_char"}
 BRIEF = {
@@ -101,6 +103,7 @@ TOOLS = {
     "list_shows",
     "log_show",
     "search_noticings",
+    "search_arena",
     "search_observations",
     "search_voice_notes",
     "search_brainstorms",
@@ -151,3 +154,19 @@ def beats_set(jokes: list[dict[str, str]], premise: str) -> dict[str, object]:
     ]
     beat = {"id": "b", "cue": "Fake", "seconds": 90, "labels": {"status": "i-lose"}}
     return {"name": "Fake beats", "point": "Fake point", "beats": [beat | {"entries": entries}]}
+
+
+ARENA_STORY = {"id", "headline", "link", "written", "changed", "attempts", "notes"}
+ARENA_ATTEMPT = {"rank", "text", "kept", "cut", "joke_id"}
+ARENA_NOTE = {"text", "fact_check"}
+
+
+def arena_story(promoted_to: str) -> dict[str, object]:
+    """A headline with a cut attempt listed first, a keeper promoted to a joke, and a note."""
+    item = lambda kind, **f: {"id": str(uuid.uuid4()), "kind": kind, "text": "Fake", **f}  # noqa: E731
+    items = [
+        item("joke", cut=True),
+        item("joke", keep=True, joke_id=promoted_to),
+        item("note", check="open"),
+    ]
+    return {"headline": "Fake: a city installs a honk meter", "items": items}

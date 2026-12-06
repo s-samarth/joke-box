@@ -10,6 +10,7 @@ from sqlalchemy.orm import selectinload
 from app.auth.deps import CurrentUser, DbSession
 from app.models import (
     Analysis,
+    ArenaStory,
     Brainstorm,
     CraftNote,
     Joke,
@@ -74,6 +75,11 @@ def describe(row: Trashable, found: Lookups) -> tuple[str, str] | None:
             return first_line(row.take, "Untitled premise"), detail
         case Noticing():
             return first_line(row.title or row.body, "Empty noticing"), ""
+        case ArenaStory():
+            tries = sum(1 for i in row.items or [] if i.get("kind") == "joke")
+            return first_line(
+                row.headline, "Untitled headline"
+            ), f"{tries} attempt{'s' * (tries != 1)}"
         case Observation():
             return first_line(row.text, "Empty observation"), ""
         case WritingSession():

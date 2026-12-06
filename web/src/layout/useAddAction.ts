@@ -24,6 +24,7 @@ export function useAddAction(): { label: string; run: () => void } {
   if (on('/shows')) return { label: 'Log a show', run: () => withFlag('/shows', 'log') }
   if (pathname === '/sets') return { label: 'New set', run: () => withFlag('/sets', 'new') }
   if (on('/noticing')) return { label: 'New noticing', run: () => withFlag(pathname, 'new') }
+  if (on('/arena')) return { label: 'New headline', run: () => withFlag('/arena', 'new') }
   if (on('/observations')) return { label: 'New observation', run: () => withFlag(pathname, 'new') }
   if (on('/jokes') || on('/sets')) return { label: 'New joke', run: () => openCapture() }
   return { label: 'New noticing', run: openNoticing }

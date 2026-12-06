@@ -94,7 +94,7 @@ export const clearUnsynced = () => update(() => [])
  * version check.
  */
 /** The saves that send a version, so a clash can be resent with Keep mine. */
-const CHECKED = new Set(['joke', 'log', 'setlist', 'craft', 'observation', 'premise', 'cluster', 'noticing'])
+const CHECKED = new Set(['joke', 'log', 'setlist', 'craft', 'observation', 'premise', 'cluster', 'noticing', 'arena'])
 
 export async function retryUnsynced(client: QueryClient, item: Unsynced) {
   await discardUnsynced(item.id)
@@ -108,7 +108,7 @@ const KINDS: Record<string, string> = {
   joke: 'Joke', observation: 'Observation', session: 'Brainstorm session', watch: 'Watchlist routine',
   analysis: 'Analysis', craft: 'Craft note', log: 'Show', setlist: 'Set', brainstorm: 'Rewrite',
   'brainstorm-version': 'Rewrite version', voice: 'Voice note', board: 'Joke moved on the board',
-  premise: 'Premise', cluster: 'Cluster', noticing: 'Noticing',
+  premise: 'Premise', cluster: 'Cluster', noticing: 'Noticing', arena: 'Arena headline',
 }
 
 const TRASH: Record<string, string> = { restore: 'Put back from the Trash', erase: 'Delete from the Trash', empty: 'Empty the Trash' }

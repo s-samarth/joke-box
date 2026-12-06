@@ -6,11 +6,12 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
 import type { QueryKey } from '@tanstack/react-query'
 import { api } from './client'
+import { arenaKeys } from './arena'
 import { noticingKeys } from './noticings'
 import { keys, queryClient, refreshWhenSynced } from './queryClient'
 import { QUEUED } from './sync'
 
-export type TrashKind = 'jokes' | 'rewrites' | 'premises' | 'noticings' | 'observations' | 'brainstorms' | 'voice-notes' | 'sets' | 'shows' | 'analyses' | 'watchlist' | 'craft-notes'
+export type TrashKind = 'jokes' | 'rewrites' | 'premises' | 'noticings' | 'arena' | 'observations' | 'brainstorms' | 'voice-notes' | 'sets' | 'shows' | 'analyses' | 'watchlist' | 'craft-notes'
 
 export interface TrashItem {
   kind: TrashKind
@@ -32,6 +33,7 @@ export const TRASH_KINDS: Record<TrashKind, { label: string; lists: QueryKey[] }
   // A premise comes back with the jokes that rested on it.
   premises: { label: 'Premises', lists: [keys.premises, keys.jokes] },
   noticings: { label: 'Noticing', lists: [noticingKeys.list] },
+  arena: { label: 'Arena', lists: [arenaKeys.list] },
   observations: { label: 'Observations', lists: [keys.observations] },
   brainstorms: { label: 'Brainstorms', lists: [keys.sessionList] },
   'voice-notes': { label: 'Voice notes', lists: [keys.voiceNotes] },

@@ -1,5 +1,6 @@
 """All tables, imported in one place so Alembic sees every model."""
 
+from app.models.arena import ArenaStory
 from app.models.base import Base
 from app.models.clusters import JokeCluster
 from app.models.connector import ConnectorClient, ConnectorToken
@@ -37,6 +38,7 @@ from app.models.voice import VoiceNote
 __all__ = [
     "RANDOM_TOPIC",
     "Analysis",
+    "ArenaStory",
     "Base",
     "Joke",
     "JokeCluster",

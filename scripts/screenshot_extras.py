@@ -1,5 +1,6 @@
 """More made-up demo material for the screenshots: premises under some jokes, and how the jokes
-of the demo set went at the last few shows, and noticings (screenshot_noticings.py). Called by
+of the demo set went at the last few shows, and noticings (screenshot_noticings.py) and
+Arena headlines (screenshot_arena.py). Called by
 screenshot_demo.py; all invented."""
 
 import uuid
@@ -8,7 +9,7 @@ from typing import Any
 
 from fastapi.testclient import TestClient
 
-from scripts import screenshot_noticings
+from scripts import screenshot_arena, screenshot_noticings
 
 PREMISES = [
     ("Smart homes make you the least smart thing in the house",
@@ -46,3 +47,4 @@ def add(c: TestClient, ok: Callable[[Any], Any]) -> None:
         ]
         ok(c.put(f"/api/logs/{log['id']}", json=body))
     screenshot_noticings.add(c, ok)
+    screenshot_arena.add(c, ok)

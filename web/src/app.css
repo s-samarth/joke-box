@@ -27,6 +27,8 @@
   /* Observations on the Activity calendar, beside green jokes and sky premises. */
   --color-orchid: #e7a3e0;
   --color-apricot: #ff9e80;
+  /* The Topical Jokes Arena: the headline's edge, its rail mark and Choose. */
+  --color-flare: #ff8fa3;
   /* A loose joke in a set's beat: it keeps its place, only marked as flexible (docs/sets.md). */
   --color-teal: #6fd6d0;
   /* A premise block in a set: leaf green, apart from teal (loose) and ok (success). */

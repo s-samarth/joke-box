@@ -116,7 +116,7 @@ under fixed keys (`setMutationDefaults`), each spreading the shared `QUEUED` opt
   without the check. Resending the very same edit is never a clash, and a save that changes
   nothing (Save with no edit, a word typed and deleted) doesn't move the version on, so it can't
   make another device's waiting edit clash.
-- **Shows, sets, Craft notes, noticings, observations, premises and clusters go the same way** (`sendChecked` in
+- **Shows, sets, Craft notes, noticings, Arena headlines, observations, premises and clusters go the same way** (`sendChecked` in
   ownVersions.ts), each with Couldn't sync and Keep mine. A cluster's save queues before the joke
   saves that put versions in it ([clusters.ts](../web/src/api/clusters.ts)); dissolving one shows
   as "Dissolve cluster" in Couldn't sync. Observation saves live in
@@ -125,6 +125,9 @@ under fixed keys (`setMutationDefaults`), each spreading the shared `QUEUED` opt
   same way. A noticing's page saves 1.2 seconds after you stop typing and at once when the app is
   hidden or the page closes ([useNoticingDraft.ts](../web/src/features/noticing/useNoticingDraft.ts)),
   so closing it abruptly never loses words.
+  Arena headlines save the same way, whole ([arena.ts](../web/src/api/arena.ts),
+  [useArenaDraft.ts](../web/src/features/arena/useArenaDraft.ts)): a second after typing stops, at
+  once on a click (a star, a cut, a drag, a Choose), and when the app is hidden.
 - **Brainstorm sessions** send `base_version` the same way, with the chain of
   own versions in [ownVersions.ts](../web/src/api/ownVersions.ts) (one per kind; the joke one
   keeps its old cache key), but a session's clash never throws a version away ([sessionClash.ts](../web/src/api/sessionClash.ts)): the

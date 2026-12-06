@@ -1,5 +1,5 @@
 /**
- * One search across everything: jokes, premises, noticings, observations, brainstorms, rewrites, voice
+ * One search across everything: jokes, premises, noticings, Arena headlines, observations, brainstorms, rewrites, voice
  * notes, sets, shows, Craft, analyses and the watchlist. It runs in the browser over the lists
  * on this device, so it works offline; any list not loaded yet is fetched. The query lives in
  * the URL (?q=), so the back button comes back to the same results.
@@ -10,6 +10,7 @@ import { useCraftNotes } from '../../api/craft'
 import { useJokes } from '../../api/library'
 import { useObservations } from '../../api/notebook'
 import { useNoticings } from '../../api/noticings'
+import { useArena } from '../../api/arena'
 import { usePremises } from '../../api/premises'
 import { useSessionList } from '../../api/sessions'
 import { useBrainstorms, useLogs, useSetlists } from '../../api/shows'
@@ -27,6 +28,7 @@ function useEverything() {
     jokes: useJokes().data,
     premises: usePremises().data,
     noticings: useNoticings().data,
+    arena: useArena().data,
     observations: useObservations().data,
     sessions: useSessionList().data,
     rewrites: useBrainstorms().data,
@@ -58,7 +60,7 @@ export function SearchPage() {
       <p className="mt-2 text-sm text-faint">Every word has to appear. Handwriting can't be searched: brainstorms are found by their title and typed words.</p>
 
       {!query.trim() ? (
-        <p className="mt-8 text-dim">Jokes, premises, noticings, observations, brainstorms, rewrites, voice notes, sets, shows, Craft, analyses and the watchlist.</p>
+        <p className="mt-8 text-dim">Jokes, premises, noticings, Arena headlines, observations, brainstorms, rewrites, voice notes, sets, shows, Craft, analyses and the watchlist.</p>
       ) : total === 0 ? (
         <EmptyState title="Nothing found">Try fewer words, or another spelling.</EmptyState>
       ) : (
