@@ -157,16 +157,16 @@ def beats_set(jokes: list[dict[str, str]], premise: str) -> dict[str, object]:
 
 
 ARENA_STORY = {"id", "headline", "link", "written", "changed", "attempts", "notes"}
-ARENA_ATTEMPT = {"rank", "text", "kept", "cut", "joke_id"}
-ARENA_NOTE = {"text", "fact_check"}
+ARENA_ATTEMPT = {"rank", "title", "text", "kept"}
+ARENA_NOTE = {"title", "text", "fact_check"}
 
 
-def arena_story(promoted_to: str) -> dict[str, object]:
-    """A headline with a cut attempt listed first, a keeper promoted to a joke, and a note."""
+def arena_story() -> dict[str, object]:
+    """A headline with an untitled joke, a starred titled one, and a note to fact-check."""
     item = lambda kind, **f: {"id": str(uuid.uuid4()), "kind": kind, "text": "Fake", **f}  # noqa: E731
     items = [
-        item("joke", cut=True),
-        item("joke", keep=True, joke_id=promoted_to),
+        item("joke"),
+        item("joke", keep=True, title="Fake title"),
         item("note", check="open"),
     ]
     return {"headline": "Fake: a city installs a honk meter", "items": items}

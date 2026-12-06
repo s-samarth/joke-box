@@ -1,4 +1,4 @@
-"""The Topical Jokes Arena: headlines with attempts and notes, which are never jokes."""
+"""The Topical Jokes Arena: headlines with topical jokes and notes, never library jokes."""
 
 import uuid
 
@@ -27,15 +27,23 @@ def test_a_story_needs_a_headline(alice: TestClient) -> None:
 
 
 def test_items_keep_their_order_and_fit_their_kind(alice: TestClient) -> None:
-    second, first = item(text="Fake two", keep=True), item(text="Fake one", cut=True, keep=True)
-    note = item("note", "Fake fact", keep=True, check="open", joke_id=str(uuid.uuid4()))
+    second, first = item(text="Fake two", keep=True, check="open"), item(text="Fake one")
+    note = item("note", "Fake fact", keep=True, check="open", title=" Fake source ")
     made = new_story(alice, items=[second, first, note])
-    texts = [i["text"] for i in made["items"]]
-    assert texts == ["Fake two", "Fake one", "Fake fact"]
-    kept, cut, fact = made["items"]
-    assert (kept["keep"], kept["check"]) == (True, None)
-    assert (cut["cut"], cut["keep"]) == (True, False)  # cut wins over keep
-    assert (fact["check"], fact["keep"], fact["joke_id"]) == ("open", False, None)
+    assert [i["text"] for i in made["items"]] == ["Fake two", "Fake one", "Fake fact"]
+    kept, plain, fact = made["items"]
+    assert (kept["keep"], kept["check"], kept["title"], plain["keep"]) == (True, None, "", False)
+    assert (fact["check"], fact["keep"], fact["title"]) == ("open", False, "Fake source")
+
+
+def test_an_item_sent_without_a_title_keeps_the_stored_one(alice: TestClient) -> None:
+    titled = item(title="Fake title")
+    made = new_story(alice, items=[titled])
+    old_app = {k: v for k, v in titled.items() if k != "title"} | {"text": "Fake edit"}
+    saved = put(alice, str(made["id"]), items=[old_app]).json()["items"][0]
+    assert (saved["title"], saved["text"]) == ("Fake title", "Fake edit")
+    cleared = put(alice, str(made["id"]), items=[old_app | {"title": ""}]).json()["items"][0]
+    assert cleared["title"] == ""
 
 
 def test_a_field_left_out_keeps_whats_stored(alice: TestClient) -> None:
@@ -61,7 +69,7 @@ def test_an_edit_from_an_older_version_clashes(alice: TestClient) -> None:
     assert put(alice, story_id, headline=made["headline"], base_version=1).status_code == 200
 
 
-def test_attempts_are_not_jokes(alice: TestClient) -> None:
+def test_arena_jokes_are_not_library_jokes(alice: TestClient) -> None:
     before = len(alice.get("/api/jokes").json())
     new_story(alice, items=[item(), item(keep=True)])
     assert len(alice.get("/api/jokes").json()) == before
@@ -79,7 +87,7 @@ def test_trash_and_back(alice: TestClient) -> None:
     assert alice.delete(f"/api/arena/{story_id}").status_code == 204
     assert alice.get("/api/arena").json() == []
     trashed = [t for t in alice.get("/api/trash").json() if t["kind"] == "arena"]
-    assert (trashed[0]["title"], trashed[0]["detail"]) == (made["headline"], "1 attempt")
+    assert (trashed[0]["title"], trashed[0]["detail"]) == (made["headline"], "1 topical joke")
     assert put(alice, story_id, headline="Fake late save").status_code == 410
     assert alice.post(f"/api/trash/arena/{story_id}/restore").status_code in (200, 204)
     assert len(alice.get("/api/arena").json()) == 1

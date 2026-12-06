@@ -1,69 +1,79 @@
 /**
- * The Arena's rules, kept out of the screens so they can be tested: which items are attempts
- * and which are notes, the ranked order, the keep rate, and how old a headline is.
+ * The Arena's rules, kept out of the screens so they can be tested: which items are jokes and
+ * which are notes, the ranked order, what Choose does to it, and how old a headline is.
  *
- * Items live in one list. Attempts keep their ranked order among themselves and notes theirs, so
- * putting the two back together (`withAttempts`, `withNotes`) never mixes them up.
+ * Items live in one list. Jokes keep their ranked order among themselves and notes theirs, so
+ * putting the two back together never mixes them up. The jokes here are topical tries, never
+ * library jokes.
  */
 import { newId } from '../../api/client'
 import type { ArenaItem, ArenaStory } from '../../api/arenaTypes'
 import { toIstInput } from '../../lib/time'
 
-export const attemptsOf = (items: ArenaItem[]) => items.filter((i) => i.kind === 'joke')
+export const jokesOf = (items: ArenaItem[]) => items.filter((i) => i.kind === 'joke')
 export const notesOf = (items: ArenaItem[]) => items.filter((i) => i.kind === 'note')
-/** The attempts still in the running, in ranked order. */
-export const rankedOf = (items: ArenaItem[]) => attemptsOf(items).filter((i) => !i.cut)
-export const cutOf = (items: ArenaItem[]) => attemptsOf(items).filter((i) => i.cut)
 
-/** A blank attempt or note. */
-export const blankItem = (kind: ArenaItem['kind']): ArenaItem => ({ id: newId(), kind, text: '', keep: false, cut: false, joke_id: null, check: null })
+/** A blank joke or note. */
+export const blankItem = (kind: ArenaItem['kind']): ArenaItem => ({ id: newId(), kind, title: '', text: '', keep: false, check: null })
 
-/** A new headline starts with three empty boxes to write in. */
-export const startingItems = (): ArenaItem[] => [blankItem('joke'), blankItem('joke'), blankItem('joke')]
+/** Has it any words at all? */
+export const isEmpty = (i: Pick<ArenaItem, 'title' | 'text'>) => !i.title.trim() && !i.text.trim()
 
-/** Every item, with the attempts replaced by these (ranked first, then cut) and the notes kept. */
-export const withAttempts = (items: ArenaItem[], attempts: ArenaItem[]): ArenaItem[] =>
-  [...attempts.filter((a) => !a.cut), ...attempts.filter((a) => a.cut), ...notesOf(items)]
+const firstLine = (text: string) => text.split('\n').map((l) => l.trim()).find(Boolean) ?? ''
 
-/** Every item, with the notes replaced by these and the attempts kept. */
-export const withNotes = (items: ArenaItem[], notes: ArenaItem[]): ArenaItem[] => [...attemptsOf(items), ...notes]
+/** What an item is called in a list: its title, else its first line. */
+export const itemTitle = (i: ArenaItem): string => i.title.trim() || firstLine(i.text) || (i.kind === 'joke' ? 'Empty joke' : 'Empty note')
 
-/** Put the ranked attempts in this order (ids), keeping the cut ones and the notes. */
-export function reorder(items: ArenaItem[], ids: string[]): ArenaItem[] {
-  const byId = new Map(rankedOf(items).map((i) => [i.id, i]))
-  const ranked = ids.map((id) => byId.get(id)).filter((i): i is ArenaItem => Boolean(i))
-  return withAttempts(items, [...ranked, ...cutOf(items)])
+/** The words under the title in a list, less the first line when it stood in for a title. */
+export function itemPreview(i: ArenaItem): string {
+  const text = i.text.trim()
+  if (i.title.trim()) return text
+  const first = firstLine(text)
+  return text.slice(text.indexOf(first) + first.length).trim()
 }
+
+/** Every item, with the jokes replaced by these and the notes kept. */
+export const withJokes = (items: ArenaItem[], jokes: ArenaItem[]): ArenaItem[] => [...jokes, ...notesOf(items)]
+
+/** Every item, with the notes replaced by these and the jokes kept. */
+export const withNotes = (items: ArenaItem[], notes: ArenaItem[]): ArenaItem[] => [...jokesOf(items), ...notes]
+
+/** Put the jokes in this order (ids); any not named keep their order after them. */
+export function reorder(items: ArenaItem[], ids: string[]): ArenaItem[] {
+  const jokes = jokesOf(items)
+  const named = ids.map((id) => jokes.find((j) => j.id === id)).filter((j): j is ArenaItem => Boolean(j))
+  return withJokes(items, [...named, ...jokes.filter((j) => !ids.includes(j.id))])
+}
+
+/**
+ * What Choose does: the picked jokes go to the top in the order you gave them, starred; the rest
+ * follow in the order they had, unstarred. Picking is starring.
+ */
+export function applyChoice(items: ArenaItem[], picked: string[]): ArenaItem[] {
+  const ordered = reorder(items, picked)
+  return ordered.map((i) => (i.kind === 'joke' ? { ...i, keep: picked.includes(i.id) } : i))
+}
+
+/** Add an item at the end of its list. */
+export const addItem = (items: ArenaItem[], item: ArenaItem): ArenaItem[] =>
+  item.kind === 'joke' ? withJokes(items, [...jokesOf(items), item]) : withNotes(items, [...notesOf(items), item])
 
 /** Change one item. */
 export const patchItem = (items: ArenaItem[], id: string, patch: Partial<ArenaItem>): ArenaItem[] =>
   items.map((i) => (i.id === id ? { ...i, ...patch } : i))
 
-/**
- * Turn an attempt into a note, or a note into an attempt. It goes to the end of its new list,
- * and drops what only the old kind had (a keep, a cut, a check), so it starts fresh there.
- */
+/** Turn a joke into a note or a note into a joke, at the end of its new list, starting fresh. */
 export function switchKind(items: ArenaItem[], id: string): ArenaItem[] {
   const item = items.find((i) => i.id === id)
   if (!item) return items
-  const rest = items.filter((i) => i.id !== id)
-  const moved: ArenaItem = { ...item, kind: item.kind === 'joke' ? 'note' : 'joke', keep: false, cut: false, check: null, joke_id: item.kind === 'joke' ? null : item.joke_id }
-  return moved.kind === 'joke' ? withAttempts(rest, [...rankedOf(rest), moved, ...cutOf(rest)]) : [...rest, moved]
+  const moved: ArenaItem = { ...item, kind: item.kind === 'joke' ? 'note' : 'joke', keep: false, check: null }
+  return addItem(items.filter((i) => i.id !== id), moved)
 }
 
-/** Cut an attempt (it sinks to the bottom, struck through) or bring it back to the end of the ranking. */
-export function setCut(items: ArenaItem[], id: string, cut: boolean): ArenaItem[] {
-  const item = attemptsOf(items).find((i) => i.id === id)
-  if (!item) return items
-  const others = attemptsOf(items).filter((i) => i.id !== id)
-  const moved = { ...item, cut, keep: cut ? false : item.keep }
-  return withAttempts(items, [...others.filter((i) => !i.cut), moved, ...others.filter((i) => i.cut)])
-}
-
-/** Written and kept, the keep rate the writers' rooms count. Empty boxes don't count as written. */
+/** Jokes written and starred, and notes. Empty ones don't count. */
 export function tally(items: ArenaItem[]) {
-  const written = attemptsOf(items).filter((i) => i.text.trim())
-  return { written: written.length, kept: written.filter((i) => i.keep && !i.cut).length, promoted: written.filter((i) => i.joke_id).length, notes: notesOf(items).filter((i) => i.text.trim()).length }
+  const written = jokesOf(items).filter((i) => !isEmpty(i))
+  return { written: written.length, kept: written.filter((i) => i.keep).length, notes: notesOf(items).filter((i) => !isEmpty(i)).length }
 }
 
 /** Facts still to check. */
@@ -87,13 +97,13 @@ export function freshness(createdAt: string, now?: Date): { label: string; tone:
 export const FRESH_TONES = { fresh: 'text-ok', stale: 'text-amber', old: 'text-faint' } as const
 
 export type ArenaFilter = 'all' | 'today' | 'kept' | 'checks'
-export const ARENA_FILTERS: Record<ArenaFilter, string> = { all: 'All', today: 'Today', kept: 'Has keepers', checks: 'Facts to check' }
+export const ARENA_FILTERS: Record<ArenaFilter, string> = { all: 'All', today: 'Today', kept: 'Has starred', checks: 'Facts to check' }
 export const arenaFilter = (value: string | null): ArenaFilter => (value && value in ARENA_FILTERS ? (value as ArenaFilter) : 'all')
 
 /** Does a story pass the filter and contain every word searched for? */
 export function matchesStory(story: ArenaStory, filter: ArenaFilter, query: string, now?: Date): boolean {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean)
-  const text = [story.headline, story.link, ...story.items.map((i) => i.text)].join(' ').toLowerCase()
+  const text = [story.headline, story.link, ...story.items.flatMap((i) => [i.title, i.text])].join(' ').toLowerCase()
   if (!words.every((w) => text.includes(w))) return false
   if (filter === 'today') return ageInDays(story.created_at, now) === 0
   if (filter === 'kept') return tally(story.items).kept > 0

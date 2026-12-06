@@ -168,57 +168,65 @@ words, and no structure inside. Its colour is apricot.
 <img src="screenshots/desktop-noticing-log.webp" alt="A noticing's log">
 <img src="screenshots/ipad-noticing.webp" width="420" alt="Noticing on an iPad">
 
-## Arena: `/arena` and `/arena/:storyId`
+## Arena: `/arena`, `/arena/:storyId` and `/arena/:storyId/:itemId`
 
 [ArenaLayout.tsx](../web/src/features/arena/ArenaLayout.tsx), [ArenaPage.tsx](../web/src/features/arena/ArenaPage.tsx),
-[HeadlineCard.tsx](../web/src/features/arena/HeadlineCard.tsx), [AttemptList.tsx](../web/src/features/arena/AttemptList.tsx),
-[AttemptCard.tsx](../web/src/features/arena/AttemptCard.tsx), [NotesPanel.tsx](../web/src/features/arena/NotesPanel.tsx),
+[HeadlineCard.tsx](../web/src/features/arena/HeadlineCard.tsx), [ItemLists.tsx](../web/src/features/arena/ItemLists.tsx),
+[ItemRow.tsx](../web/src/features/arena/ItemRow.tsx), [ItemPage.tsx](../web/src/features/arena/ItemPage.tsx),
 [ChooseMode.tsx](../web/src/features/arena/ChooseMode.tsx), [NewHeadlineDialog.tsx](../web/src/features/arena/NewHeadlineDialog.tsx),
-[useArenaDraft.ts](../web/src/features/arena/useArenaDraft.ts), [arenaMeta.ts](../web/src/features/arena/arenaMeta.ts),
-[duel.ts](../web/src/features/arena/duel.ts).
+[useArenaDraft.ts](../web/src/features/arena/useArenaDraft.ts), [arenaMeta.ts](../web/src/features/arena/arenaMeta.ts).
 
-The Topical Jokes Arena: a news headline, then loose space to write topical attempts at it, and
-notes beside them. **Attempts are not jokes.** They never show in Jokes, sets, the joke count,
-Activity or the writing pulse. One becomes a joke only when you promote it. Its colour is flare
-(pink-red), on the headline's edge, the rail mark and **Choose**.
+The Topical Jokes Arena: a news headline, then the topical jokes you write on it and notes beside
+them. **These jokes are not library jokes.** They never show in Jokes, sets, the joke count,
+Activity or the writing pulse. Its colour is flare (pink-red), on the headline's edge, the rail
+mark and **Choose**.
 
-- **The list:** **Headline** opens New headline (`?new=1`; the + button opens it too on this
-  screen): the headline (one plain sentence; Enter saves) and an optional link. **Start writing**
-  opens it with three empty attempt boxes. Below are a search box over headlines, attempts and
-  notes (`?q=`), and **All**, **Today**, **Has keepers**, **Facts to check** (`?show=`). Each row:
-  the headline, "5 attempts · 2 kept · 1 in Jokes · 3 notes", facts still to check in amber, and
-  how old it is (**today** in green, then **yesterday** and **2 days old** in amber, older in grey:
+- **The list:** **New headline** (`?new=1`; the + button opens it too on this screen): the
+  headline (one plain sentence; Enter saves) and an optional link. **Start writing** opens the
+  headline with nothing under it yet. The headline box is named so iPhone Safari doesn't take it
+  for an address line ("head**line**") and offer contacts. Below are a search box over headlines,
+  jokes and notes (`?q=`), and **All**, **Today**, **Has starred**, **Facts to check** (`?show=`).
+  Each row: the headline, "5 jokes · 2 starred · 3 notes", facts still to check in amber, and how
+  old it is (**today** in green, then **yesterday** and **2 days old** in amber, older in grey:
   topical is same day or never). Newest first.
-- **A headline:** the headline card on top (edited in place, with the link, its age and written /
-  kept), then **Attempts** and **Notes**: side by side on an iPad or a laptop (notes in a column on
-  the right), and on a phone behind an **Attempts | Notes** switch. It saves a second after you
+- **A headline:** the headline card on top (edited in place, with the link, its age and jokes /
+  starred), then **Jokes** and **Notes**: side by side on an iPad or a laptop (notes in a column
+  on the right), and on a phone behind a **Jokes | Notes** switch. It saves a second after you
   stop typing, and at once on a click or when you leave.
-- **Attempts:** numbered boxes in ranked order. Drag a grip to move one; the number is its rank.
-  The star marks a keeper. **+ Attempt** adds a box at the end of the ranking. The ⋯ menu: **Cut
-  it** (it sinks below, struck through, under "1 cut · show", and **Bring it back** puts it at the
-  end of the ranking), **Make it a note**, **Promote to a joke** and **Delete**.
-- **Promote to a joke:** opens the usual New joke sheet with the attempt's words and type
-  Topical. Once saved, the attempt is starred and shows **In Jokes**, linking to the joke.
+- **Jokes:** rows in ranked order, each its title (or first line) and up to three lines of the
+  words. Drag a grip to move one; the number is its rank. The star marks a keeper. **+ Joke**
+  adds one at the end and opens it. The ⋯ menu: **Make it a note** and **Delete**.
 - **Notes:** associations, facts from further down the story, the point, anything. They look like
   margin notes (a dotted rule, quieter type, no box), and are never numbered, starred or chosen
   between. ⋯ **Fact to check** gives a note an amber ? until you tap it, which turns it into a
-  green tick. **Try as an attempt** moves a note to the end of the attempts.
-- **Choose:** not the default way to rank: you open it on purpose, once two attempts have words.
-  Two attempts sit side by side under the headline (stacked on a phone), on random sides, and you
-  tap the funnier one (← and → on a keyboard; **Too close**, or Space, keeps their order). It's
-  binary insertion, so ten attempts take at most 25 picks, not 45. At the end, **Your order**
-  shows the result: **Use this order** or **Keep the old order**. Cut attempts and empty boxes
-  aren't in it.
-- **Footer:** when it was added and changed, and **Delete headline** (to the Trash with its
-  attempts and notes; promoted jokes stay).
+  green tick. **Make it a joke** moves a note to the end of the jokes.
+- **A joke or a note (`/arena/:storyId/:itemId`):** its own page, for working a joke out over
+  many lines: the headline at the top for context, "Joke 2" or "Note", an optional **Title**, then
+  the words, as long as they need to be. The star (a joke) or **Fact to check?** (a note) sits top
+  right; **Make it a note / joke** and **Delete** at the bottom. It shares the headline page's
+  draft, so nothing typed is lost on the way back. Going back from a new one left empty throws it
+  away.
+- **Choose:** never the default; you open it on purpose, once two jokes have words. Two steps.
+  **Pick the ones that go in:** every joke as a card under the headline; tap one to put a tick on
+  it, tap again to take it out. Nothing disappears, and the starred ones start ticked. **Next:
+  order them:** just the picks, to drag into the order you'd do them, best first. **Done** stars
+  the picks and puts them at the top in that order; the rest stay below, unstarred. **Back** and
+  the × lose nothing.
+- **Footer:** when it was added and changed, and **Delete headline** (to the Trash with its jokes
+  and notes).
 
 <p>
-  <img src="screenshots/phone-arena-attempts.webp" width="230" alt="A headline's attempts on a phone">
+  <img src="screenshots/phone-arena-jokes.webp" width="230" alt="A headline's jokes on a phone">
   <img src="screenshots/phone-arena-notes.webp" width="230" alt="A headline's notes on a phone">
-  <img src="screenshots/phone-arena-choose.webp" width="230" alt="Choose on a phone">
+  <img src="screenshots/phone-arena-joke.webp" width="230" alt="One joke on its own page on a phone">
+</p>
+<p>
+  <img src="screenshots/phone-arena-choose.webp" width="230" alt="Choose, picking, on a phone">
+  <img src="screenshots/phone-arena-order.webp" width="230" alt="Choose, ordering, on a phone">
 </p>
 <img src="screenshots/desktop-arena-headline.webp" alt="A headline in the Arena on desktop">
-<img src="screenshots/desktop-arena-choose.webp" alt="Choose on desktop">
+<img src="screenshots/desktop-arena-choose.webp" alt="Choose: pick the ones that go in, on desktop">
+<img src="screenshots/desktop-arena-order.webp" alt="Choose: put them in order, on desktop">
 <img src="screenshots/ipad-arena.webp" width="420" alt="The Arena list on an iPad">
 
 ## Activity: `/activity`

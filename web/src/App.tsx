@@ -87,7 +87,7 @@ export function App() {
             <Route path=":noticingId" element={<NoticingPage />} />
           </Route>
           <Route path="arena" element={<ArenaLayout />} />
-          <Route path="arena/:storyId" element={<ArenaPage />} />
+          <Route path="arena/:storyId/:itemId?" element={<ArenaPage />} />
           <Route path="observations" element={<ObservationsLayout />}>
             <Route index element={<NoObservationSelected />} />
             <Route path=":observationId" element={<ObservationPage />} />

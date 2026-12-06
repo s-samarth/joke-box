@@ -1,6 +1,6 @@
-"""Made-up Arena headlines for the screenshots: one written today with ranked attempts, keepers,
-a cut one and notes (one a fact still to check), one from two days ago with a promoted attempt,
-and an older one. Called by screenshot_extras.py; all invented."""
+"""Made-up Arena headlines for the screenshots: one written today with ranked jokes (some titled,
+one worked over several lines, two starred) and notes (one a fact still to check), one from two
+days ago, and an older one. Called by screenshot_extras.py; all invented."""
 
 import uuid
 from collections.abc import Callable
@@ -12,15 +12,17 @@ from fastapi.testclient import TestClient
 HONK = "City installs a 'honk meter' that keeps signals red longer when drivers honk"
 # (kind, text, extra fields)
 HONK_ITEMS = [
-    ("joke", "Day one results: the signal has been red since Tuesday.", {"keep": True}),
+    ("joke", "Day one results: the signal has been red since Tuesday.\n\nTag: officials say it "
+     "will turn green once Bengaluru learns to wait. So, Tuesday.", {"keep": True,
+     "title": "Red since Tuesday"}),
     ("joke", "A signal that gets angrier the more you shout at it. Congratulations, the city "
      "has built my father.", {"keep": True}),
     ("joke", "Honking is down 40%, officials say. Mostly because everyone is still waiting at "
      "the first signal.", {}),
     ("joke", "Finally, a traffic light that takes feedback.", {}),
-    ("joke", "Drivers have already found the workaround: honking politely.", {"cut": True}),
-    ("note", "handles: honk / signal. honk: horn, goose, wedding baraat, auto driver, "
-     "pressure cooker. signal: red, Wi-Fi bars, mixed signals, traffic cop", {}),
+    ("joke", "Drivers have already found the workaround: honking politely.", {}),
+    ("note", "honk: horn, goose, wedding baraat, auto driver, pressure cooker.\nsignal: red, "
+     "Wi-Fi bars, mixed signals, traffic cop", {"title": "Handles"}),
     ("note", "Is the 40% drop from the city or from one news channel? Check before posting.",
      {"check": "open"}),
     ("note", "Point: the city fixed the noise, not the traffic.", {}),
@@ -52,10 +54,7 @@ def items(rows: list[tuple[str, str, dict[str, Any]]]) -> list[dict[str, Any]]:
 
 
 def add(c: TestClient, ok: Callable[[Any], Any]) -> None:
-    cafe = items(CAFE_ITEMS)
-    [joke, *_] = ok(c.get("/api/jokes"))
-    cafe[0]["joke_id"] = joke["id"]  # promoted: it's in Jokes now
     stories = [(TRAIN, TRAIN_ITEMS, 8), (CAFE, CAFE_ITEMS, 2), (HONK, HONK_ITEMS, 0)]
     for headline, rows, days in stories:
-        body = {"headline": headline, "items": cafe if rows is CAFE_ITEMS else items(rows)}
+        body = {"headline": headline, "items": items(rows)}
         ok(c.put(f"/api/arena/{uuid.uuid4()}", json=body | {"created_at": ago(days)}))

@@ -41,9 +41,9 @@ def test_notebook_and_study_tools(claude: tuple[TestClient, str]) -> None:
     assert set(story) == ARENA_STORY
     assert all(set(a) == ARENA_ATTEMPT for a in items(story, "attempts"))
     assert set(items(story, "notes")[0]) == ARENA_NOTE
-    best, cut = story["attempts"]  # ranked order: the cut one goes last, unranked
-    assert (best["rank"], best["kept"], bool(best["joke_id"])) == (1, True, True)
-    assert (cut["rank"], cut["cut"]) == (None, True)
+    first, second = story["attempts"]  # in the comic's order
+    assert (first["rank"], first["title"], second["rank"]) == (1, "", 2)
+    assert (second["kept"], second["title"]) == (True, "Fake title")
     assert story["notes"][0]["fact_check"] == "open"
     assert set(result(claude, "search_voice_notes")) == paged | {"voice_notes"}
     assert set(result(claude, "search_analyses")) == paged | {"analyses"}
