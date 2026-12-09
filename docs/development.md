@@ -42,8 +42,24 @@ npm --prefix web run typecheck && npm --prefix web run lint && npm --prefix web 
 ```
 
 CI runs the same checks, plus the migrations on Postgres 16 and a production build
-([ci.yml](../.github/workflows/ci.yml)). Locally, the tests use a fresh SQLite database; set
-`TEST_DATABASE_URL` to run them against Postgres.
+([ci.yml](../.github/workflows/ci.yml)). Locally, the tests use a SQLite database; set
+`TEST_DATABASE_URL` to run them against Postgres. Either way the tables are built once per run and
+emptied before each test (`tests/conftest.py`): building them per test took three of CI's four
+minutes.
+
+### Checks that hold the rules
+
+Some rules used to live only in AGENTS.md, for whoever changed the code to remember. These tests
+hold them instead, so breaking one fails CI:
+
+| Rule | Test | When it fails on purpose |
+|---|---|---|
+| The API keeps the shape the app (and offline copies of it) relies on | `tests/test_api_contract.py` against `tests/api_contract.json` | Run `uv run python -m tests.api_contract` and commit the new file with the change |
+| A field left out of a save keeps what's stored: nothing the app sends gains a required field | same | Never: make the field optional |
+| Rules worked out twice agree (turns and shifts, the running order, a cluster's lead) | `tests/test_parity_cases.py` and `web/src/test/parity/parity.test.ts`, both reading the cases in `web/src/test/parity/` | Change the case first, then both sides |
+| No one reaches another person's material, through any route | `tests/test_isolation.py` | A new route with a new id parameter: add it to `PARAM_TABLES` |
+| Files stay under 200 lines | `tests/test_file_sizes.py` | Split the file |
+| The Claude connector's tools keep their fields | `tests/test_connector_contract*.py` | See AGENTS.md |
 
 | Suite | Where | Covers |
 |---|---|---|

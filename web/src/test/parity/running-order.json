@@ -1,0 +1,35 @@
+{
+  "cases": [
+    { "name": "no beats", "beats": [], "items": [], "seconds": 0 },
+    {
+      "name": "every joke once, in order, across beats and entries",
+      "beats": [
+        { "id": "b1", "seconds": 120, "entries": [
+          { "kind": "premise", "id": "e1", "premise_id": "00000000-0000-4000-8000-0000000000a1", "pieces": [
+            { "id": "p1", "joke_id": "00000000-0000-4000-8000-000000000001" },
+            { "id": "p2", "joke_id": "00000000-0000-4000-8000-000000000002", "loose": true }
+          ] },
+          { "kind": "crowd", "id": "e2", "title": "Fake crowd bit" },
+          { "kind": "jokes", "id": "e3", "pieces": [
+            { "id": "p3", "joke_id": "00000000-0000-4000-8000-000000000003", "gate": 1 },
+            { "id": "p4", "joke_id": "00000000-0000-4000-8000-000000000001" }
+          ] }
+        ] },
+        { "id": "b2", "seconds": 45, "entries": [
+          { "kind": "jokes", "id": "e4", "pieces": [
+            { "id": "p5", "joke_id": "00000000-0000-4000-8000-000000000002" },
+            { "id": "p6", "joke_id": "00000000-0000-4000-8000-000000000004", "loose": true }
+          ] }
+        ] },
+        { "id": "b3", "seconds": 0, "entries": [] }
+      ],
+      "items": [
+        { "joke_id": "00000000-0000-4000-8000-000000000001", "optional": false },
+        { "joke_id": "00000000-0000-4000-8000-000000000002", "optional": true },
+        { "joke_id": "00000000-0000-4000-8000-000000000003", "optional": false },
+        { "joke_id": "00000000-0000-4000-8000-000000000004", "optional": true }
+      ],
+      "seconds": 165
+    }
+  ]
+}

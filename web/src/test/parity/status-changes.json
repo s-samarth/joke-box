@@ -1,0 +1,39 @@
+{
+  "fields": {
+    "with_neutral": [
+      { "id": "status", "name": "Status", "role": "status", "options": [
+        { "id": "we-win", "label": "We win", "group": "win" },
+        { "id": "i-win", "label": "I win", "group": "win" },
+        { "id": "mixed", "label": "Mixed", "group": "neutral" },
+        { "id": "i-lose", "label": "I lose", "group": "loss" },
+        { "id": "we-lose", "label": "We lose", "group": "loss" }
+      ] },
+      { "id": "persona", "name": "Persona", "role": "persona", "options": [
+        { "id": "smart", "label": "Smart" }, { "id": "dumb", "label": "Dumb" }
+      ] }
+    ],
+    "no_neutral": [
+      { "id": "status", "name": "Status", "role": "status", "options": [
+        { "id": "up", "label": "Up", "group": "win" },
+        { "id": "down", "label": "Down", "group": "loss" },
+        { "id": "upish", "label": "Up-ish", "group": "win" }
+      ] }
+    ],
+    "no_status": [
+      { "id": "persona", "name": "Persona", "role": "persona", "options": [{ "id": "smart", "label": "Smart" }] }
+    ]
+  },
+  "cases": [
+    { "name": "the first labelled beat is neither", "fields": "with_neutral", "labels": ["i-win"], "expect": [null] },
+    { "name": "the same status twice is neither", "fields": "with_neutral", "labels": ["i-win", "i-win"], "expect": [null, null] },
+    { "name": "same side is a shift", "fields": "with_neutral", "labels": ["i-lose", "we-lose", "i-win", "we-win"], "expect": [null, "shift", "turn", "shift"] },
+    { "name": "crossing neutral is a turn", "fields": "with_neutral", "labels": ["we-lose", "we-win"], "expect": [null, "turn"] },
+    { "name": "onto and off neutral are turns", "fields": "with_neutral", "labels": ["i-lose", "mixed", "i-win"], "expect": [null, "turn", "turn"] },
+    { "name": "Not sure doesn't hide a change", "fields": "with_neutral", "labels": ["i-lose", null, "i-win"], "expect": [null, null, "turn"] },
+    { "name": "Not sure before anything labelled", "fields": "with_neutral", "labels": [null, null, "mixed", "mixed"], "expect": [null, null, null, null] },
+    { "name": "a deleted option reads as Not sure", "fields": "with_neutral", "labels": ["i-win", "gone", "we-win"], "expect": [null, null, "shift"] },
+    { "name": "other fields don't count", "fields": "with_neutral", "labels": ["i-win", "i-win"], "persona": ["smart", "dumb"], "expect": [null, null] },
+    { "name": "no neutral: win and loss sides", "fields": "no_neutral", "labels": ["up", "upish", "down", "down", "up"], "expect": [null, "shift", "turn", null, "turn"] },
+    { "name": "no status field: never a change", "fields": "no_status", "labels": ["smart", "smart"], "expect": [null, null] }
+  ]
+}
