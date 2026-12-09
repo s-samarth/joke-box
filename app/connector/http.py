@@ -36,6 +36,7 @@ from starlette.types import ASGIApp, Receive, Scope, Send
 from app.config import get_settings
 from app.connector import server as tools  # noqa: F401  (registers every tool)
 from app.connector.base import server
+from app.connector.basic_auth import accept_basic_client_id
 from app.connector.consent import router as consent_router
 from app.connector.lazy import MCP_PATH as PATH
 from app.connector.lazy import Background, origin
@@ -128,14 +129,16 @@ def build(app: FastAPI) -> ASGIApp:
         enabled=True, valid_scopes=SCOPES, default_scopes=[SCOPE]
     )
     router = APIRouter(dependency_overrides_provider=app)
-    router.routes.extend(
-        create_auth_routes(
-            provider,
-            issuer_url=issuer,
-            client_registration_options=registration,
-            revocation_options=RevocationOptions(enabled=True),
-        )
+    auth_routes = create_auth_routes(
+        provider,
+        issuer_url=issuer,
+        client_registration_options=registration,
+        revocation_options=RevocationOptions(enabled=True),
     )
+    for route in auth_routes:  # Gemini sends its client id only in a Basic header
+        if route.path in ("/token", "/revoke"):
+            route.app = accept_basic_client_id(route.app)
+    router.routes.extend(auth_routes)
     router.routes.extend(create_protected_resource_routes(resource, [issuer], SCOPES))
     router.routes.append(Route(PATH, endpoint=protected(resource, provider)))
     router.include_router(consent_router)
