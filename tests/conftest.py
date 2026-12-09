@@ -5,11 +5,10 @@ Uses TEST_DATABASE_URL when set (CI runs Postgres), otherwise a temporary SQLite
 
 import os
 from collections.abc import Iterator
-from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import event
+from sqlalchemy import Engine, create_engine, event
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.connector import identity
@@ -18,15 +17,35 @@ from app.main import app
 from app.models import Base
 
 
-@pytest.fixture
-def session_factory(tmp_path: Path) -> Iterator[sessionmaker[Session]]:
-    url = os.environ.get("TEST_DATABASE_URL") or f"sqlite:///{tmp_path / 'test.db'}"
+@pytest.fixture(scope="session")
+def schema_engine(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Engine]:
+    """One schema for the whole run: building ~45 tables per test was most of CI's time."""
+    url = (
+        os.environ.get("TEST_DATABASE_URL") or f"sqlite:///{tmp_path_factory.mktemp('db')}/test.db"
+    )
     engine = build_engine(url)
+    if engine.dialect.name == "postgresql":  # pooled: a new connection per session is slow
+        engine.dispose()
+        engine = create_engine(url, pool_pre_ping=True)
     Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
-    yield sessionmaker(bind=engine, expire_on_commit=False)
+    yield engine
     Base.metadata.drop_all(engine)
     engine.dispose()
+
+
+def empty_every_table(engine: Engine) -> None:
+    """Leave every table empty, as a freshly built schema would be (ids are UUIDs, so no
+    counters to reset). DELETE beats TRUNCATE here: ten times faster on tables this small."""
+    with engine.begin() as conn:
+        for table in reversed(Base.metadata.sorted_tables):
+            conn.execute(table.delete())
+
+
+@pytest.fixture
+def session_factory(schema_engine: Engine) -> Iterator[sessionmaker[Session]]:
+    empty_every_table(schema_engine)
+    yield sessionmaker(bind=schema_engine, expire_on_commit=False)
 
 
 @pytest.fixture

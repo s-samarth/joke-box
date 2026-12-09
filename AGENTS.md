@@ -26,6 +26,10 @@ cd web && npx tsc -b && npx oxlint --deny-warnings src && npx vitest run
 
 ## Rules
 
+Several rules below are checked by tests, listed in
+[docs/development.md#checks-that-hold-the-rules](docs/development.md#checks-that-hold-the-rules).
+A failing one there means the rule was broken, not that the test needs loosening.
+
 - Files stay under 200 lines. Migrations are append-only: fix forward with a new revision.
 - Every query is scoped to the signed-in user, and the Trash stays hidden from lists.
 - No real jokes or material in seeds, fixtures, tests or screenshots: use made-up material.
@@ -33,6 +37,8 @@ cd web && npx tsc -b && npx oxlint --deny-warnings src && npx vitest run
 - **A field left out of a save keeps what's stored.** Saves queued offline by an older app don't
   send fields added since, so a new field must be optional on the way in, and missing must mean
   "unchanged", never "clear it". Clearing is an explicit null or empty value.
+  `tests/test_api_contract.py` fails if anything the app sends gains a required field. An API
+  change on purpose: `uv run python -m tests.api_contract`, and commit `tests/api_contract.json`.
 
 ## The live site (jokebox.samarthsaraswat.com)
 
@@ -71,6 +77,8 @@ directly, so a model change can break them, and Claude only finds out mid-conver
 - **A cluster's lead is worked out twice:** on the server (`app/services/clusters.py`, which
   stores it) and in the browser (`web/src/features/jokes/cluster/lead.ts`, so the list is right
   offline). Change the rule in both, with `tests/test_clusters.py` and `lead.test.ts`.
+  The cases in `web/src/test/parity/` run on both sides (also for the running order and turns
+  below): change the case first, and one side changed alone fails.
 - **A set's beats are read twice:** on the server (`app/services/set_beats.py`, which works
   out `items`, cluster leads and the Trash) and in the browser (`web/src/features/sets/beats.ts`).
   The default label fields are in both `app/services/set_fields.py` and `web/src/api/setFields.ts`.

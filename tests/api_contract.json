@@ -1,0 +1,1705 @@
+{
+  "routes": {
+    "DELETE /api/analyses/{analysis_id}": {
+      "path": {
+        "analysis_id": "string:uuid"
+      }
+    },
+    "DELETE /api/arena/{story_id}": {
+      "path": {
+        "story_id": "string:uuid"
+      }
+    },
+    "DELETE /api/brainstorm-versions/{version_id}": {
+      "path": {
+        "version_id": "string:uuid"
+      }
+    },
+    "DELETE /api/brainstorms/{brainstorm_id}": {
+      "path": {
+        "brainstorm_id": "string:uuid"
+      }
+    },
+    "DELETE /api/clusters/{cluster_id}": {
+      "path": {
+        "cluster_id": "string:uuid"
+      }
+    },
+    "DELETE /api/connections/{client_id}": {
+      "path": {
+        "client_id": "string"
+      }
+    },
+    "DELETE /api/craft-areas/{area_id}": {
+      "path": {
+        "area_id": "string:uuid"
+      },
+      "query": {
+        "move_to?": "string:uuid | null"
+      }
+    },
+    "DELETE /api/craft-kinds/{kind_id}": {
+      "path": {
+        "kind_id": "string:uuid"
+      },
+      "query": {
+        "move_to?": "string:uuid | null"
+      }
+    },
+    "DELETE /api/craft-notes/{note_id}": {
+      "path": {
+        "note_id": "string:uuid"
+      }
+    },
+    "DELETE /api/jokes/{joke_id}": {
+      "path": {
+        "joke_id": "string:uuid"
+      }
+    },
+    "DELETE /api/logs/{log_id}": {
+      "path": {
+        "log_id": "string:uuid"
+      }
+    },
+    "DELETE /api/noticings/{noticing_id}": {
+      "path": {
+        "noticing_id": "string:uuid"
+      }
+    },
+    "DELETE /api/noticings/{noticing_id}/links/{kind}/{target_id}": {
+      "path": {
+        "noticing_id": "string:uuid",
+        "kind": "\"observations\" | \"premises\" | \"jokes\"",
+        "target_id": "string:uuid"
+      }
+    },
+    "DELETE /api/observation-topics/{topic_id}": {
+      "path": {
+        "topic_id": "string:uuid"
+      }
+    },
+    "DELETE /api/observations/{observation_id}": {
+      "path": {
+        "observation_id": "string:uuid"
+      }
+    },
+    "DELETE /api/observations/{observation_id}/links/{kind}/{target_id}": {
+      "path": {
+        "observation_id": "string:uuid",
+        "kind": "\"premises\" | \"jokes\"",
+        "target_id": "string:uuid"
+      }
+    },
+    "DELETE /api/premises/{premise_id}": {
+      "path": {
+        "premise_id": "string:uuid"
+      }
+    },
+    "DELETE /api/sessions/{session_id}": {
+      "path": {
+        "session_id": "string:uuid"
+      }
+    },
+    "DELETE /api/set-tags/{tag_id}": {
+      "path": {
+        "tag_id": "string:uuid"
+      }
+    },
+    "DELETE /api/setlists/{setlist_id}": {
+      "path": {
+        "setlist_id": "string:uuid"
+      }
+    },
+    "DELETE /api/statuses/{status_id}": {
+      "path": {
+        "status_id": "string:uuid"
+      }
+    },
+    "DELETE /api/subtopics/{sub_id}": {
+      "path": {
+        "sub_id": "string:uuid"
+      }
+    },
+    "DELETE /api/topics/{topic_id}": {
+      "path": {
+        "topic_id": "string:uuid"
+      }
+    },
+    "DELETE /api/trash": {},
+    "DELETE /api/trash/{kind}/{row_id}": {
+      "path": {
+        "kind": "string",
+        "row_id": "string:uuid"
+      }
+    },
+    "DELETE /api/types/{type_id}": {
+      "path": {
+        "type_id": "string:uuid"
+      }
+    },
+    "DELETE /api/venues/{venue_id}": {
+      "path": {
+        "venue_id": "string:uuid"
+      },
+      "query": {
+        "move_to?": "string:uuid | null"
+      }
+    },
+    "DELETE /api/voice-notes/{note_id}": {
+      "path": {
+        "note_id": "string:uuid"
+      }
+    },
+    "DELETE /api/watchlist/{item_id}": {
+      "path": {
+        "item_id": "string:uuid"
+      }
+    },
+    "GET /api/analyses": {
+      "returns": "list[AnalysisOut]"
+    },
+    "GET /api/arena": {
+      "returns": "list[ArenaOut]"
+    },
+    "GET /api/brainstorms": {
+      "returns": "list[BrainstormOut]"
+    },
+    "GET /api/clusters": {
+      "returns": "list[ClusterOut]"
+    },
+    "GET /api/connections": {
+      "returns": "list[ConnectionOut]"
+    },
+    "GET /api/craft-areas": {
+      "returns": "list[CraftAreaOut]"
+    },
+    "GET /api/craft-kinds": {
+      "returns": "list[NoteKindOut]"
+    },
+    "GET /api/craft-notes": {
+      "returns": "list[CraftNoteOut]"
+    },
+    "GET /api/jokes": {
+      "returns": "list[JokeOut]"
+    },
+    "GET /api/jokes/{joke_id}": {
+      "path": {
+        "joke_id": "string:uuid"
+      },
+      "returns": "JokeOut"
+    },
+    "GET /api/logs": {
+      "returns": "list[LogOut]"
+    },
+    "GET /api/me": {
+      "returns": "MeOut"
+    },
+    "GET /api/noticings": {
+      "returns": "list[NoticingOut]"
+    },
+    "GET /api/noticings/{noticing_id}/log": {
+      "path": {
+        "noticing_id": "string:uuid"
+      },
+      "returns": "list[NoticingLogOut]"
+    },
+    "GET /api/observation-topics": {
+      "returns": "list[NamedOut]"
+    },
+    "GET /api/observations": {
+      "returns": "list[ObservationOut]"
+    },
+    "GET /api/premises": {
+      "returns": "list[PremiseOut]"
+    },
+    "GET /api/sessions": {
+      "returns": "list[WritingSessionOut]"
+    },
+    "GET /api/sessions/summaries": {
+      "returns": "list[WritingSessionSummary]"
+    },
+    "GET /api/sessions/{session_id}": {
+      "path": {
+        "session_id": "string:uuid"
+      }
+    },
+    "GET /api/set-fields": {
+      "returns": "SetFieldsOut"
+    },
+    "GET /api/set-tags": {
+      "returns": "list[NamedOut]"
+    },
+    "GET /api/setlists": {
+      "returns": "list[SetlistOut]"
+    },
+    "GET /api/statuses": {
+      "returns": "list[NamedOut]"
+    },
+    "GET /api/topics": {
+      "returns": "list[TopicOut]"
+    },
+    "GET /api/trash": {
+      "returns": "list[TrashItemOut]"
+    },
+    "GET /api/types": {
+      "returns": "list[TypeOut]"
+    },
+    "GET /api/venues": {
+      "returns": "list[VenueOut]"
+    },
+    "GET /api/voice-notes": {
+      "returns": "list[VoiceNoteOut]"
+    },
+    "GET /api/voice-notes/{note_id}/audio": {
+      "path": {
+        "note_id": "string:uuid"
+      },
+      "returns": "any"
+    },
+    "GET /api/watchlist": {
+      "returns": "list[WatchItemOut]"
+    },
+    "GET /auth/dev-login": {
+      "query": {
+        "email?": "string",
+        "next?": "string"
+      },
+      "returns": "any"
+    },
+    "GET /auth/google/callback": {
+      "returns": "any"
+    },
+    "GET /auth/google/login": {
+      "query": {
+        "next?": "string"
+      },
+      "returns": "any"
+    },
+    "GET /health": {
+      "returns": "dict[str, string]"
+    },
+    "PATCH /api/craft-areas/{area_id}": {
+      "path": {
+        "area_id": "string:uuid"
+      },
+      "body": "CraftAreaIn",
+      "returns": "CraftAreaOut"
+    },
+    "PATCH /api/craft-kinds/{kind_id}": {
+      "path": {
+        "kind_id": "string:uuid"
+      },
+      "body": "NoteKindIn",
+      "returns": "NoteKindOut"
+    },
+    "PATCH /api/observation-topics/{topic_id}": {
+      "path": {
+        "topic_id": "string:uuid"
+      },
+      "body": "NameIn",
+      "returns": "NamedOut"
+    },
+    "PATCH /api/set-tags/{tag_id}": {
+      "path": {
+        "tag_id": "string:uuid"
+      },
+      "body": "NameIn",
+      "returns": "NamedOut"
+    },
+    "PATCH /api/statuses/{status_id}": {
+      "path": {
+        "status_id": "string:uuid"
+      },
+      "body": "ShortNameIn"
+    },
+    "PATCH /api/subtopics/{sub_id}": {
+      "path": {
+        "sub_id": "string:uuid"
+      },
+      "body": "NameIn",
+      "returns": "SubtopicOut"
+    },
+    "PATCH /api/topics/{topic_id}": {
+      "path": {
+        "topic_id": "string:uuid"
+      },
+      "body": "NameIn",
+      "returns": "TopicOut"
+    },
+    "PATCH /api/types/{type_id}": {
+      "path": {
+        "type_id": "string:uuid"
+      },
+      "body": "ShortNameIn"
+    },
+    "POST /api/batch": {
+      "body": "BatchIn",
+      "returns": "any"
+    },
+    "POST /api/craft-areas": {
+      "body": "CraftAreaIn",
+      "returns": "CraftAreaOut"
+    },
+    "POST /api/craft-kinds": {
+      "body": "NoteKindIn",
+      "returns": "NoteKindOut"
+    },
+    "POST /api/dev/reseed": {},
+    "POST /api/observation-topics": {
+      "body": "NameIn",
+      "returns": "NamedOut"
+    },
+    "POST /api/set-tags": {
+      "body": "NameIn",
+      "returns": "NamedOut"
+    },
+    "POST /api/statuses": {
+      "body": "ShortNameIn",
+      "returns": "NamedOut"
+    },
+    "POST /api/topics": {
+      "body": "NameIn",
+      "returns": "TopicOut"
+    },
+    "POST /api/topics/{topic_id}/subtopics": {
+      "path": {
+        "topic_id": "string:uuid"
+      },
+      "body": "NameIn",
+      "returns": "SubtopicOut"
+    },
+    "POST /api/trash/{kind}/{row_id}/restore": {
+      "path": {
+        "kind": "string",
+        "row_id": "string:uuid"
+      }
+    },
+    "POST /api/venues": {
+      "body": "NameIn",
+      "returns": "VenueOut"
+    },
+    "POST /auth/logout": {
+      "returns": "dict[str, boolean]"
+    },
+    "PUT /api/analyses/{analysis_id}": {
+      "path": {
+        "analysis_id": "string:uuid"
+      },
+      "body": "AnalysisIn",
+      "returns": "AnalysisOut"
+    },
+    "PUT /api/arena/{story_id}": {
+      "path": {
+        "story_id": "string:uuid"
+      },
+      "body": "ArenaIn",
+      "returns": "ArenaOut"
+    },
+    "PUT /api/brainstorms/{brainstorm_id}": {
+      "path": {
+        "brainstorm_id": "string:uuid"
+      },
+      "body": "BrainstormIn",
+      "returns": "BrainstormOut"
+    },
+    "PUT /api/clusters/{cluster_id}": {
+      "path": {
+        "cluster_id": "string:uuid"
+      },
+      "body": "ClusterIn",
+      "returns": "ClusterOut"
+    },
+    "PUT /api/craft-areas/order": {
+      "body": "AreaOrderIn"
+    },
+    "PUT /api/craft-areas/{area_id}/notes/order": {
+      "path": {
+        "area_id": "string:uuid"
+      },
+      "body": "AreaOrderIn"
+    },
+    "PUT /api/craft-notes/{note_id}": {
+      "path": {
+        "note_id": "string:uuid"
+      },
+      "body": "CraftNoteIn",
+      "returns": "CraftNoteOut"
+    },
+    "PUT /api/jokes/{joke_id}": {
+      "path": {
+        "joke_id": "string:uuid"
+      },
+      "body": "JokeIn",
+      "returns": "JokeOut"
+    },
+    "PUT /api/logs/{log_id}": {
+      "path": {
+        "log_id": "string:uuid"
+      },
+      "body": "LogIn",
+      "returns": "LogOut"
+    },
+    "PUT /api/noticings/{noticing_id}": {
+      "path": {
+        "noticing_id": "string:uuid"
+      },
+      "body": "NoticingIn",
+      "returns": "NoticingOut"
+    },
+    "PUT /api/noticings/{noticing_id}/links/{kind}/{target_id}": {
+      "path": {
+        "noticing_id": "string:uuid",
+        "kind": "\"observations\" | \"premises\" | \"jokes\"",
+        "target_id": "string:uuid"
+      }
+    },
+    "PUT /api/observation-topics/order": {
+      "body": "OrderIn"
+    },
+    "PUT /api/observations/{observation_id}": {
+      "path": {
+        "observation_id": "string:uuid"
+      },
+      "body": "ObservationIn",
+      "returns": "ObservationOut"
+    },
+    "PUT /api/observations/{observation_id}/links/{kind}/{target_id}": {
+      "path": {
+        "observation_id": "string:uuid",
+        "kind": "\"premises\" | \"jokes\"",
+        "target_id": "string:uuid"
+      }
+    },
+    "PUT /api/premises/{premise_id}": {
+      "path": {
+        "premise_id": "string:uuid"
+      },
+      "body": "PremiseIn",
+      "returns": "PremiseOut"
+    },
+    "PUT /api/sessions/{session_id}": {
+      "path": {
+        "session_id": "string:uuid"
+      },
+      "body": "WritingSessionIn",
+      "returns": "WritingSessionSummary"
+    },
+    "PUT /api/set-fields": {
+      "body": "SetFieldsIn",
+      "returns": "SetFieldsOut"
+    },
+    "PUT /api/setlists/{setlist_id}": {
+      "path": {
+        "setlist_id": "string:uuid"
+      },
+      "body": "SetlistIn",
+      "returns": "SetlistOut"
+    },
+    "PUT /api/statuses/order": {
+      "body": "OrderIn"
+    },
+    "PUT /api/topics/order": {
+      "body": "OrderIn"
+    },
+    "PUT /api/topics/{topic_id}/subtopics/order": {
+      "path": {
+        "topic_id": "string:uuid"
+      },
+      "body": "OrderIn"
+    },
+    "PUT /api/types/color": {
+      "body": "TypeColorIn"
+    },
+    "PUT /api/voice-notes/{note_id}": {
+      "path": {
+        "note_id": "string:uuid"
+      },
+      "body": "VoiceNoteIn",
+      "returns": "VoiceNoteOut"
+    },
+    "PUT /api/voice-notes/{note_id}/audio": {
+      "path": {
+        "note_id": "string:uuid"
+      },
+      "returns": "VoiceNoteOut"
+    },
+    "PUT /api/watchlist/{item_id}": {
+      "path": {
+        "item_id": "string:uuid"
+      },
+      "body": "WatchItemIn",
+      "returns": "WatchItemOut"
+    }
+  },
+  "sent": [
+    "AnalysisIn",
+    "AreaOrderIn",
+    "ArenaIn",
+    "ArenaItem",
+    "BatchIn",
+    "BeatIn",
+    "BrainstormIn",
+    "BridgeIn",
+    "ClusterIn",
+    "CraftAreaIn",
+    "CraftNoteIn",
+    "CrowdEntry",
+    "FieldOptionIn",
+    "JokeIn",
+    "JokesEntry",
+    "LogIn",
+    "LogJokeIn",
+    "NameIn",
+    "NoteKindIn",
+    "NoticingIn",
+    "ObservationIn",
+    "OrderIn",
+    "PieceIn",
+    "PremiseEntry",
+    "PremiseIn",
+    "QuestionIn",
+    "ReplyIn",
+    "SetFieldIn",
+    "SetFieldsIn",
+    "SetlistIn",
+    "SetlistItemIn",
+    "ShortNameIn",
+    "Stroke",
+    "TypeColorIn",
+    "VoiceNoteIn",
+    "WatchItemIn",
+    "WritingSessionIn"
+  ],
+  "models": {
+    "AnalysisIn": {
+      "fields": {
+        "body": "string",
+        "title": "string",
+        "url": "string",
+        "watch_item_id": "string:uuid | null"
+      },
+      "required": [
+        "title"
+      ]
+    },
+    "AnalysisOut": {
+      "fields": {
+        "body": "string",
+        "created_at": "string:date-time",
+        "id": "string:uuid",
+        "title": "string",
+        "updated_at": "string:date-time",
+        "url": "string",
+        "watch_item_id": "string:uuid | null"
+      },
+      "required": [
+        "created_at",
+        "id",
+        "title",
+        "updated_at"
+      ]
+    },
+    "AreaOrderIn": {
+      "fields": {
+        "ids": "list[string:uuid]"
+      },
+      "required": [
+        "ids"
+      ]
+    },
+    "ArenaIn": {
+      "fields": {
+        "base_version": "integer | null",
+        "created_at": "string:date-time | null",
+        "headline": "string | null",
+        "items": "list[ArenaItem] | null",
+        "link": "string | null"
+      },
+      "required": []
+    },
+    "ArenaItem": {
+      "fields": {
+        "check": "\"open\" | \"done\" | null",
+        "id": "string:uuid",
+        "keep": "boolean",
+        "kind": "\"joke\" | \"note\"",
+        "text": "string",
+        "title": "string | null"
+      },
+      "required": [
+        "id",
+        "kind"
+      ]
+    },
+    "ArenaItemOut": {
+      "fields": {
+        "check": "\"open\" | \"done\" | null",
+        "id": "string:uuid",
+        "keep": "boolean",
+        "kind": "\"joke\" | \"note\"",
+        "text": "string",
+        "title": "string"
+      },
+      "required": [
+        "id",
+        "kind"
+      ]
+    },
+    "ArenaOut": {
+      "fields": {
+        "created_at": "string:date-time",
+        "headline": "string",
+        "id": "string:uuid",
+        "items": "list[ArenaItemOut]",
+        "link": "string",
+        "updated_at": "string:date-time",
+        "version": "integer"
+      },
+      "required": [
+        "created_at",
+        "headline",
+        "id",
+        "items",
+        "link",
+        "updated_at",
+        "version"
+      ]
+    },
+    "BatchIn": {
+      "fields": {
+        "paths": "list[string]"
+      },
+      "required": [
+        "paths"
+      ]
+    },
+    "BeatIn": {
+      "fields": {
+        "cue": "string",
+        "description": "string",
+        "entries": "list[PremiseEntry | JokesEntry | CrowdEntry]",
+        "id": "string",
+        "labels": "dict[str, string]",
+        "seconds": "integer",
+        "shift_reason": "string"
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "BrainstormIn": {
+      "fields": {
+        "content": "string",
+        "joke_id": "string:uuid",
+        "timer_seconds": "integer",
+        "title": "string"
+      },
+      "required": [
+        "joke_id"
+      ]
+    },
+    "BrainstormOut": {
+      "fields": {
+        "content": "string",
+        "created_at": "string:date-time",
+        "id": "string:uuid",
+        "joke_id": "string:uuid",
+        "timer_seconds": "integer",
+        "title": "string",
+        "updated_at": "string:date-time",
+        "versions": "list[BrainstormVersionOut]"
+      },
+      "required": [
+        "content",
+        "created_at",
+        "id",
+        "joke_id",
+        "timer_seconds",
+        "title",
+        "updated_at",
+        "versions"
+      ]
+    },
+    "BrainstormVersionOut": {
+      "fields": {
+        "content": "string",
+        "id": "string:uuid",
+        "saved_at": "string:date-time",
+        "title": "string"
+      },
+      "required": [
+        "content",
+        "id",
+        "saved_at",
+        "title"
+      ]
+    },
+    "BridgeIn": {
+      "fields": {
+        "id": "string",
+        "text": "string"
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "ClusterIn": {
+      "fields": {
+        "base_version": "integer | null",
+        "lead_joke_id": "string:uuid | null",
+        "notes": "string | null",
+        "title": "string | null"
+      },
+      "required": []
+    },
+    "ClusterOut": {
+      "fields": {
+        "created_at": "string:date-time",
+        "id": "string:uuid",
+        "lead_joke_id": "string:uuid | null",
+        "notes": "string",
+        "title": "string",
+        "updated_at": "string:date-time",
+        "version": "integer"
+      },
+      "required": [
+        "created_at",
+        "id",
+        "lead_joke_id",
+        "notes",
+        "title",
+        "updated_at",
+        "version"
+      ]
+    },
+    "ConnectionOut": {
+      "fields": {
+        "client_id": "string",
+        "last_used_at": "string:date-time",
+        "name": "string"
+      },
+      "required": [
+        "client_id",
+        "last_used_at",
+        "name"
+      ]
+    },
+    "CraftAreaIn": {
+      "fields": {
+        "color": "string",
+        "description": "string",
+        "name": "string",
+        "screens": "list[\"rewrite\" | \"sets\" | \"stage\"]"
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "CraftAreaOut": {
+      "fields": {
+        "color": "string",
+        "description": "string",
+        "id": "string:uuid",
+        "name": "string",
+        "position": "integer",
+        "screens": "list[\"rewrite\" | \"sets\" | \"stage\"]"
+      },
+      "required": [
+        "id",
+        "name",
+        "position"
+      ]
+    },
+    "CraftNoteIn": {
+      "fields": {
+        "analysis_id": "string:uuid | null",
+        "area_id": "string:uuid",
+        "base_version": "integer | null",
+        "body": "string",
+        "created_at": "string:date-time | null",
+        "hashtags": "list[string]",
+        "kind_id": "string:uuid",
+        "performance_log_id": "string:uuid | null",
+        "position": "integer",
+        "source": "string",
+        "title": "string",
+        "url": "string"
+      },
+      "required": [
+        "area_id",
+        "kind_id",
+        "title"
+      ]
+    },
+    "CraftNoteOut": {
+      "fields": {
+        "analysis_id": "string:uuid | null",
+        "area_id": "string:uuid",
+        "behaviour": "\"checklist\" | \"technique\" | \"reference\" | \"path\"",
+        "body": "string",
+        "created_at": "string:date-time",
+        "hashtags": "list[string]",
+        "id": "string:uuid",
+        "kind_id": "string:uuid",
+        "performance_log_id": "string:uuid | null",
+        "position": "integer",
+        "source": "string",
+        "title": "string",
+        "updated_at": "string:date-time",
+        "url": "string",
+        "version": "integer"
+      },
+      "required": [
+        "area_id",
+        "behaviour",
+        "created_at",
+        "id",
+        "kind_id",
+        "title",
+        "updated_at",
+        "version"
+      ]
+    },
+    "CrowdEntry": {
+      "fields": {
+        "bridges": "list[BridgeIn] | null",
+        "id": "string",
+        "kind": "\"crowd\"",
+        "questions": "list[QuestionIn]",
+        "title": "string"
+      },
+      "required": [
+        "id",
+        "kind"
+      ]
+    },
+    "FieldOptionIn": {
+      "fields": {
+        "color": "string | null",
+        "group": "\"win\" | \"neutral\" | \"loss\" | null",
+        "id": "string",
+        "label": "string"
+      },
+      "required": [
+        "id",
+        "label"
+      ]
+    },
+    "HTTPValidationError": {
+      "fields": {
+        "detail": "list[ValidationError]"
+      },
+      "required": []
+    },
+    "JokeIn": {
+      "fields": {
+        "alt_punchlines": "list[string]",
+        "base_version": "integer | null",
+        "clean_rating": "\"clean\" | \"mild\" | \"dirty\" | null",
+        "cluster_id": "string:uuid | null",
+        "comments": "string",
+        "created_at": "string:date-time | null",
+        "duration_seconds": "integer",
+        "follows_id": "string:uuid | null",
+        "generic": "boolean | null",
+        "hashtags": "list[string]",
+        "language": "string | null",
+        "persona": "string | null",
+        "premise_id": "string:uuid | null",
+        "punchline": "string",
+        "setup": "string",
+        "status": "string",
+        "strength": "integer | null",
+        "subtopic_id": "string:uuid | null",
+        "tag_lines": "list[string]",
+        "topic_id": "string:uuid",
+        "types": "list[string]",
+        "voice_note_ids": "list[string:uuid]"
+      },
+      "required": [
+        "setup",
+        "topic_id"
+      ]
+    },
+    "JokeOut": {
+      "fields": {
+        "alt_punchlines": "list[string]",
+        "clean_rating": "\"clean\" | \"mild\" | \"dirty\" | null",
+        "cluster_id": "string:uuid | null",
+        "comments": "string",
+        "created_at": "string:date-time",
+        "duration_seconds": "integer",
+        "follows_id": "string:uuid | null",
+        "generic": "boolean | null",
+        "hashtags": "list[string]",
+        "id": "string:uuid",
+        "language": "string | null",
+        "persona": "string | null",
+        "premise_id": "string:uuid | null",
+        "punchline": "string",
+        "setup": "string",
+        "status": "string | null",
+        "strength": "integer | null",
+        "subtopic_id": "string:uuid | null",
+        "tag_lines": "list[string]",
+        "topic_id": "string:uuid",
+        "types": "list[string]",
+        "updated_at": "string:date-time",
+        "version": "integer",
+        "voice_note_ids": "list[string]"
+      },
+      "required": [
+        "alt_punchlines",
+        "clean_rating",
+        "cluster_id",
+        "comments",
+        "created_at",
+        "duration_seconds",
+        "follows_id",
+        "generic",
+        "hashtags",
+        "id",
+        "language",
+        "persona",
+        "premise_id",
+        "punchline",
+        "setup",
+        "status",
+        "strength",
+        "subtopic_id",
+        "tag_lines",
+        "topic_id",
+        "types",
+        "updated_at",
+        "version",
+        "voice_note_ids"
+      ]
+    },
+    "JokesEntry": {
+      "fields": {
+        "bridges": "list[BridgeIn] | null",
+        "id": "string",
+        "kind": "\"jokes\"",
+        "pieces": "list[PieceIn]",
+        "title": "string | null"
+      },
+      "required": [
+        "id",
+        "kind"
+      ]
+    },
+    "LogIn": {
+      "fields": {
+        "audience_size": "integer",
+        "base_version": "integer | null",
+        "duration_seconds": "integer",
+        "jokes": "list[LogJokeIn] | null",
+        "laughs": "list[integer] | null",
+        "learned": "string | null",
+        "notes": "string",
+        "performed_at": "string:date-time",
+        "rating": "integer",
+        "topic_ids": "list[string:uuid]",
+        "venue_name": "string"
+      },
+      "required": [
+        "performed_at"
+      ]
+    },
+    "LogJokeIn": {
+      "fields": {
+        "joke_id": "string:uuid",
+        "note": "string | null",
+        "result": "\"bombed\" | \"ok\" | \"killed\" | null",
+        "suggested_result": "\"bombed\" | \"ok\" | \"killed\" | null"
+      },
+      "required": [
+        "joke_id"
+      ]
+    },
+    "LogJokeOut": {
+      "fields": {
+        "joke_id": "string:uuid",
+        "note": "string",
+        "result": "\"bombed\" | \"ok\" | \"killed\" | null",
+        "suggested_result": "\"bombed\" | \"ok\" | \"killed\" | null"
+      },
+      "required": [
+        "joke_id",
+        "note",
+        "result"
+      ]
+    },
+    "LogOut": {
+      "fields": {
+        "audience_size": "integer",
+        "created_at": "string:date-time",
+        "duration_seconds": "integer",
+        "id": "string:uuid",
+        "jokes": "list[LogJokeOut]",
+        "laughs": "list[integer] | null",
+        "learned": "string",
+        "notes": "string",
+        "performed_at": "string:date-time",
+        "rating": "integer",
+        "review": "ReviewOut | null",
+        "topic_ids": "list[string:uuid]",
+        "venue_name": "string",
+        "version": "integer"
+      },
+      "required": [
+        "audience_size",
+        "created_at",
+        "duration_seconds",
+        "id",
+        "jokes",
+        "laughs",
+        "learned",
+        "notes",
+        "performed_at",
+        "rating",
+        "topic_ids",
+        "venue_name",
+        "version"
+      ]
+    },
+    "MeOut": {
+      "fields": {
+        "avatar_url": "string",
+        "display_name": "string",
+        "email": "string",
+        "env": "string",
+        "id": "string:uuid",
+        "plan": "string"
+      },
+      "required": [
+        "avatar_url",
+        "display_name",
+        "email",
+        "env",
+        "id",
+        "plan"
+      ]
+    },
+    "NameIn": {
+      "fields": {
+        "name": "string"
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "NamedOut": {
+      "fields": {
+        "id": "string:uuid",
+        "name": "string"
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "NoteKindIn": {
+      "fields": {
+        "behaviour": "\"checklist\" | \"technique\" | \"reference\" | \"path\"",
+        "name": "string"
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "NoteKindOut": {
+      "fields": {
+        "behaviour": "\"checklist\" | \"technique\" | \"reference\" | \"path\"",
+        "id": "string:uuid",
+        "name": "string",
+        "position": "integer"
+      },
+      "required": [
+        "id",
+        "name",
+        "position"
+      ]
+    },
+    "NoticingIn": {
+      "fields": {
+        "base_version": "integer | null",
+        "body": "string",
+        "created_at": "string:date-time | null",
+        "starred": "boolean | null",
+        "title": "string | null",
+        "topic_ids": "list[string:uuid] | null"
+      },
+      "required": [
+        "body"
+      ]
+    },
+    "NoticingLogOut": {
+      "fields": {
+        "body": "string",
+        "created_at": "string:date-time",
+        "id": "string:uuid",
+        "kind": "string",
+        "title": "string",
+        "updated_at": "string:date-time"
+      },
+      "required": [
+        "body",
+        "created_at",
+        "id",
+        "kind",
+        "title",
+        "updated_at"
+      ]
+    },
+    "NoticingOut": {
+      "fields": {
+        "body": "string",
+        "created_at": "string:date-time",
+        "id": "string:uuid",
+        "joke_ids": "list[string:uuid]",
+        "observation_ids": "list[string:uuid]",
+        "premise_ids": "list[string:uuid]",
+        "starred": "boolean",
+        "title": "string",
+        "topic_ids": "list[string:uuid]",
+        "updated_at": "string:date-time",
+        "version": "integer"
+      },
+      "required": [
+        "body",
+        "created_at",
+        "id",
+        "joke_ids",
+        "observation_ids",
+        "premise_ids",
+        "starred",
+        "title",
+        "topic_ids",
+        "updated_at",
+        "version"
+      ]
+    },
+    "ObservationIn": {
+      "fields": {
+        "base_version": "integer | null",
+        "created_at": "string:date-time | null",
+        "extra_notes": "string | null",
+        "kind_id": "string:uuid | null",
+        "status": "\"Draft\" | \"Work in Progress\" | \"Stage Ready\" | \"Discarded\" | null",
+        "strength": "integer | null",
+        "text": "string",
+        "topic_id": "string:uuid | null"
+      },
+      "required": [
+        "text"
+      ]
+    },
+    "ObservationOut": {
+      "fields": {
+        "created_at": "string:date-time",
+        "extra_notes": "string",
+        "id": "string:uuid",
+        "joke_ids": "list[string:uuid]",
+        "kind_id": "string:uuid | null",
+        "premise_ids": "list[string:uuid]",
+        "status": "string",
+        "strength": "integer | null",
+        "text": "string",
+        "topic_id": "string:uuid | null",
+        "updated_at": "string:date-time",
+        "version": "integer"
+      },
+      "required": [
+        "created_at",
+        "extra_notes",
+        "id",
+        "joke_ids",
+        "kind_id",
+        "premise_ids",
+        "status",
+        "strength",
+        "text",
+        "topic_id",
+        "updated_at",
+        "version"
+      ]
+    },
+    "OrderIn": {
+      "fields": {
+        "ids": "list[string:uuid]"
+      },
+      "required": [
+        "ids"
+      ]
+    },
+    "PieceIn": {
+      "fields": {
+        "bridges": "list[BridgeIn] | null",
+        "cluster_id": "string:uuid | null",
+        "gate": "integer",
+        "id": "string",
+        "joke_id": "string:uuid",
+        "loose": "boolean",
+        "pinned": "boolean"
+      },
+      "required": [
+        "id",
+        "joke_id"
+      ]
+    },
+    "PremiseEntry": {
+      "fields": {
+        "bridges": "list[BridgeIn] | null",
+        "gate": "boolean",
+        "id": "string",
+        "kind": "\"premise\"",
+        "pieces": "list[PieceIn]",
+        "premise_id": "string:uuid | null"
+      },
+      "required": [
+        "id",
+        "kind"
+      ]
+    },
+    "PremiseIn": {
+      "fields": {
+        "base_version": "integer | null",
+        "created_at": "string:date-time | null",
+        "extra_notes": "string | null",
+        "generic": "boolean | null",
+        "notes": "string",
+        "persona": "string | null",
+        "status": "\"Draft\" | \"Work in Progress\" | \"Stage Ready\" | \"Discarded\" | null",
+        "strength": "integer | null",
+        "take": "string",
+        "topic_id": "string:uuid"
+      },
+      "required": [
+        "take",
+        "topic_id"
+      ]
+    },
+    "PremiseOut": {
+      "fields": {
+        "created_at": "string:date-time",
+        "extra_notes": "string",
+        "generic": "boolean | null",
+        "id": "string:uuid",
+        "notes": "string",
+        "persona": "string | null",
+        "status": "string",
+        "strength": "integer | null",
+        "take": "string",
+        "topic_id": "string:uuid",
+        "updated_at": "string:date-time",
+        "version": "integer"
+      },
+      "required": [
+        "created_at",
+        "extra_notes",
+        "generic",
+        "id",
+        "notes",
+        "persona",
+        "status",
+        "strength",
+        "take",
+        "topic_id",
+        "updated_at",
+        "version"
+      ]
+    },
+    "QuestionIn": {
+      "fields": {
+        "has_reply": "boolean",
+        "id": "string",
+        "replies": "list[ReplyIn]",
+        "text": "string"
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "ReplyIn": {
+      "fields": {
+        "id": "string",
+        "line": "string",
+        "when": "string"
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "ReviewEvent": {
+      "fields": {
+        "end": "number",
+        "joke_id": "string:uuid | null",
+        "kind": "\"laugh\" | \"applause\"",
+        "points": "integer",
+        "start": "number"
+      },
+      "required": [
+        "end",
+        "kind",
+        "points",
+        "start"
+      ]
+    },
+    "ReviewOut": {
+      "fields": {
+        "engine_version": "string",
+        "events": "list[ReviewEvent]"
+      },
+      "required": [
+        "engine_version"
+      ]
+    },
+    "SetFieldIn": {
+      "fields": {
+        "id": "string",
+        "name": "string",
+        "options": "list[FieldOptionIn]",
+        "role": "\"status\" | \"persona\" | null"
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "SetFieldsIn": {
+      "fields": {
+        "fields": "list[SetFieldIn]",
+        "top_up_seconds": "integer"
+      },
+      "required": []
+    },
+    "SetFieldsOut": {
+      "fields": {
+        "fields": "list[SetFieldIn]",
+        "top_up_seconds": "integer"
+      },
+      "required": []
+    },
+    "SetlistIn": {
+      "fields": {
+        "base_version": "integer | null",
+        "beats": "list[BeatIn] | null",
+        "items": "list[SetlistItemIn]",
+        "name": "string",
+        "point": "string | null",
+        "rating": "integer | null",
+        "show_date": "string:date | null",
+        "status": "\"Draft\" | \"Work in Progress\" | \"Stage Ready\" | \"Discarded\" | null",
+        "tag_ids": "list[string:uuid]",
+        "target_seconds": "integer",
+        "venue_name": "string | null"
+      },
+      "required": []
+    },
+    "SetlistItemIn": {
+      "fields": {
+        "duration_seconds": "integer",
+        "joke_id": "string:uuid",
+        "optional": "boolean"
+      },
+      "required": [
+        "joke_id"
+      ]
+    },
+    "SetlistItemOut": {
+      "fields": {
+        "duration_seconds": "integer",
+        "joke_id": "string:uuid",
+        "optional": "boolean",
+        "position": "integer"
+      },
+      "required": [
+        "duration_seconds",
+        "joke_id",
+        "optional",
+        "position"
+      ]
+    },
+    "SetlistOut": {
+      "fields": {
+        "beats": "list[BeatIn]",
+        "created_at": "string:date-time",
+        "id": "string:uuid",
+        "items": "list[SetlistItemOut]",
+        "name": "string",
+        "point": "string",
+        "rating": "integer | null",
+        "show_date": "string:date | null",
+        "status": "string",
+        "tag_ids": "list[string:uuid]",
+        "target_seconds": "integer",
+        "updated_at": "string:date-time",
+        "venue_name": "string | null",
+        "version": "integer"
+      },
+      "required": [
+        "created_at",
+        "id",
+        "items",
+        "name",
+        "rating",
+        "show_date",
+        "tag_ids",
+        "target_seconds",
+        "updated_at",
+        "venue_name",
+        "version"
+      ]
+    },
+    "ShortNameIn": {
+      "fields": {
+        "name": "string"
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "Stroke": {
+      "fields": {
+        "color": "string",
+        "page": "integer",
+        "points": "list[list[any]]",
+        "size": "number"
+      },
+      "required": [
+        "color",
+        "points",
+        "size"
+      ]
+    },
+    "SubtopicOut": {
+      "fields": {
+        "id": "string:uuid",
+        "is_system": "boolean",
+        "name": "string"
+      },
+      "required": [
+        "id",
+        "is_system",
+        "name"
+      ]
+    },
+    "TopicOut": {
+      "fields": {
+        "id": "string:uuid",
+        "is_system": "boolean",
+        "name": "string",
+        "subtopics": "list[SubtopicOut]"
+      },
+      "required": [
+        "id",
+        "is_system",
+        "name",
+        "subtopics"
+      ]
+    },
+    "TrashItemOut": {
+      "fields": {
+        "deleted_at": "string:date-time",
+        "detail": "string",
+        "erase_at": "string:date-time",
+        "id": "string:uuid",
+        "kind": "string",
+        "title": "string",
+        "when": "string:date-time | null"
+      },
+      "required": [
+        "deleted_at",
+        "erase_at",
+        "id",
+        "kind",
+        "title"
+      ]
+    },
+    "TypeColorIn": {
+      "fields": {
+        "color": "string",
+        "name": "string"
+      },
+      "required": [
+        "color",
+        "name"
+      ]
+    },
+    "TypeOut": {
+      "fields": {
+        "color": "string",
+        "id": "string:uuid",
+        "name": "string"
+      },
+      "required": [
+        "color",
+        "id",
+        "name"
+      ]
+    },
+    "ValidationError": {
+      "fields": {
+        "ctx": "object",
+        "input": "any",
+        "loc": "list[string | integer]",
+        "msg": "string",
+        "type": "string"
+      },
+      "required": [
+        "loc",
+        "msg",
+        "type"
+      ]
+    },
+    "VenueOut": {
+      "fields": {
+        "id": "string:uuid",
+        "name": "string",
+        "sets": "integer",
+        "shows": "integer"
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "VoiceNoteIn": {
+      "fields": {
+        "created_at": "string:date-time | null",
+        "duration_seconds": "integer",
+        "hashtags": "list[string]",
+        "label": "string"
+      },
+      "required": []
+    },
+    "VoiceNoteOut": {
+      "fields": {
+        "content_type": "string",
+        "created_at": "string:date-time",
+        "duration_seconds": "integer",
+        "has_audio": "boolean",
+        "hashtags": "list[string]",
+        "id": "string:uuid",
+        "label": "string",
+        "size_bytes": "integer",
+        "updated_at": "string:date-time"
+      },
+      "required": [
+        "content_type",
+        "created_at",
+        "has_audio",
+        "id",
+        "size_bytes",
+        "updated_at"
+      ]
+    },
+    "WatchItemIn": {
+      "fields": {
+        "category": "string",
+        "comedian": "string",
+        "contrast": "integer | null",
+        "description": "string",
+        "has_a_point": "integer | null",
+        "logic_density": "integer | null",
+        "position": "integer",
+        "title": "string",
+        "url": "string",
+        "watched": "boolean"
+      },
+      "required": [
+        "title"
+      ]
+    },
+    "WatchItemOut": {
+      "fields": {
+        "category": "string",
+        "comedian": "string",
+        "contrast": "integer | null",
+        "created_at": "string:date-time",
+        "description": "string",
+        "has_a_point": "integer | null",
+        "id": "string:uuid",
+        "logic_density": "integer | null",
+        "position": "integer",
+        "title": "string",
+        "updated_at": "string:date-time",
+        "url": "string",
+        "watched": "boolean"
+      },
+      "required": [
+        "created_at",
+        "id",
+        "title",
+        "updated_at"
+      ]
+    },
+    "WritingSessionIn": {
+      "fields": {
+        "base_version": "integer | null",
+        "content": "string",
+        "ink": "list[Stroke]",
+        "ink_pages": "integer",
+        "joke_ids": "list[string:uuid]",
+        "observation_ids": "list[string:uuid]",
+        "technique_id": "string:uuid | null",
+        "timer_seconds": "integer",
+        "title": "string"
+      },
+      "required": []
+    },
+    "WritingSessionOut": {
+      "fields": {
+        "content": "string",
+        "created_at": "string:date-time",
+        "id": "string:uuid",
+        "ink": "list[Stroke]",
+        "ink_pages": "integer",
+        "joke_ids": "list[string:uuid]",
+        "observation_ids": "list[string:uuid]",
+        "technique_id": "string:uuid | null",
+        "timer_seconds": "integer",
+        "title": "string",
+        "updated_at": "string:date-time",
+        "version": "integer"
+      },
+      "required": [
+        "created_at",
+        "id",
+        "updated_at",
+        "version"
+      ]
+    },
+    "WritingSessionSummary": {
+      "fields": {
+        "content": "string",
+        "created_at": "string:date-time",
+        "id": "string:uuid",
+        "ink_pages": "integer",
+        "ink_strokes": "integer",
+        "joke_ids": "list[string:uuid]",
+        "observation_ids": "list[string:uuid]",
+        "technique_id": "string:uuid | null",
+        "timer_seconds": "integer",
+        "title": "string",
+        "updated_at": "string:date-time",
+        "version": "integer"
+      },
+      "required": [
+        "content",
+        "created_at",
+        "id",
+        "ink_pages",
+        "ink_strokes",
+        "joke_ids",
+        "observation_ids",
+        "technique_id",
+        "timer_seconds",
+        "title",
+        "updated_at",
+        "version"
+      ]
+    }
+  }
+}

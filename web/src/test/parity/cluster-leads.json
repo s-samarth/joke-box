@@ -1,0 +1,70 @@
+{
+  "cases": [
+    {
+      "name": "the stored lead stays while it isn't discarded",
+      "lead": "00000000-0000-4000-8000-00000000000b",
+      "versions": [
+        { "id": "00000000-0000-4000-8000-00000000000a", "strength": 5, "status": "Testing", "updated_at": "2026-03-01T10:00:00", "created_at": "2026-01-01T10:00:00" },
+        { "id": "00000000-0000-4000-8000-00000000000b", "strength": 1, "status": "Testing", "updated_at": "2026-02-01T10:00:00", "created_at": "2026-01-02T10:00:00" }
+      ],
+      "expect": "00000000-0000-4000-8000-00000000000b"
+    },
+    {
+      "name": "a discarded lead hands on to the strongest",
+      "lead": "00000000-0000-4000-8000-00000000000a",
+      "versions": [
+        { "id": "00000000-0000-4000-8000-00000000000a", "strength": 5, "status": "Discarded", "updated_at": "2026-03-01T10:00:00", "created_at": "2026-01-01T10:00:00" },
+        { "id": "00000000-0000-4000-8000-00000000000b", "strength": 2, "status": "Testing", "updated_at": "2026-03-02T10:00:00", "created_at": "2026-01-02T10:00:00" },
+        { "id": "00000000-0000-4000-8000-00000000000c", "strength": 4, "status": "Testing", "updated_at": "2026-02-01T10:00:00", "created_at": "2026-01-03T10:00:00" }
+      ],
+      "expect": "00000000-0000-4000-8000-00000000000c"
+    },
+    {
+      "name": "discarded in any case",
+      "lead": "00000000-0000-4000-8000-00000000000a",
+      "versions": [
+        { "id": "00000000-0000-4000-8000-00000000000a", "strength": 5, "status": " discarded ", "updated_at": "2026-03-01T10:00:00", "created_at": "2026-01-01T10:00:00" },
+        { "id": "00000000-0000-4000-8000-00000000000b", "strength": null, "status": "Testing", "updated_at": "2026-03-02T10:00:00", "created_at": "2026-01-02T10:00:00" }
+      ],
+      "expect": "00000000-0000-4000-8000-00000000000b"
+    },
+    {
+      "name": "unrated counts as weakest, then the most recently edited",
+      "lead": null,
+      "versions": [
+        { "id": "00000000-0000-4000-8000-00000000000a", "strength": null, "status": "Testing", "updated_at": "2026-04-01T10:00:00", "created_at": "2026-01-01T10:00:00" },
+        { "id": "00000000-0000-4000-8000-00000000000b", "strength": 1, "status": "Testing", "updated_at": "2026-02-01T10:00:00", "created_at": "2026-01-02T10:00:00" },
+        { "id": "00000000-0000-4000-8000-00000000000c", "strength": 1, "status": "Testing", "updated_at": "2026-03-01T10:00:00", "created_at": "2026-01-03T10:00:00" }
+      ],
+      "expect": "00000000-0000-4000-8000-00000000000c"
+    },
+    {
+      "name": "edited at the same moment: the newest, then the highest id",
+      "lead": "00000000-0000-4000-8000-0000000000ff",
+      "versions": [
+        { "id": "00000000-0000-4000-8000-00000000000a", "strength": 3, "status": "Testing", "updated_at": "2026-02-01T10:00:00", "created_at": "2026-01-01T10:00:00" },
+        { "id": "00000000-0000-4000-8000-00000000000b", "strength": 3, "status": "Testing", "updated_at": "2026-02-01T10:00:00", "created_at": "2026-01-01T10:00:00" },
+        { "id": "00000000-0000-4000-8000-000000000009", "strength": 3, "status": "Testing", "updated_at": "2026-02-01T10:00:00", "created_at": "2026-01-01T09:00:00" }
+      ],
+      "expect": "00000000-0000-4000-8000-00000000000b"
+    },
+    {
+      "name": "every version discarded: the stored lead stays",
+      "lead": "00000000-0000-4000-8000-00000000000a",
+      "versions": [
+        { "id": "00000000-0000-4000-8000-00000000000a", "strength": 1, "status": "Discarded", "updated_at": "2026-02-01T10:00:00", "created_at": "2026-01-01T10:00:00" },
+        { "id": "00000000-0000-4000-8000-00000000000b", "strength": 5, "status": "Discarded", "updated_at": "2026-03-01T10:00:00", "created_at": "2026-01-02T10:00:00" }
+      ],
+      "expect": "00000000-0000-4000-8000-00000000000a"
+    },
+    {
+      "name": "every version discarded and the lead gone: the strongest of them",
+      "lead": "00000000-0000-4000-8000-0000000000ff",
+      "versions": [
+        { "id": "00000000-0000-4000-8000-00000000000a", "strength": 1, "status": "Discarded", "updated_at": "2026-02-01T10:00:00", "created_at": "2026-01-01T10:00:00" },
+        { "id": "00000000-0000-4000-8000-00000000000b", "strength": 5, "status": "Discarded", "updated_at": "2026-01-15T10:00:00", "created_at": "2026-01-02T10:00:00" }
+      ],
+      "expect": "00000000-0000-4000-8000-00000000000b"
+    }
+  ]
+}
