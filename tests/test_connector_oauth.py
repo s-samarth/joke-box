@@ -46,9 +46,15 @@ def test_ai_apps_and_loopback_callbacks_can_register() -> None:
         "https://chatgpt.com/connector_platform_oauth_redirect",
         "https://vscode.dev/redirect",
         "cursor://anysphere.cursor-mcp/oauth/callback",
-        "https://oauth-redirect.googleusercontent.com/r/user_bound_custom-mcp-fake123",
     ):
         assert register(client, url).status_code == 201, url
+    gemini = [
+        f"https://oauth-redirect{env}.googleusercontent.com/{kind}/user_bound_custom-mcp-fake123"
+        for env in ("", "-test", "-sandbox")
+        for kind in ("r", "a")
+    ]
+    body = {"redirect_uris": gemini, "client_name": "Gemini", "token_endpoint_auth_method": "none"}
+    assert client.post("/register", json=body).status_code == 201
     for url in (
         "https://fake-attacker.example/callback",
         "http://fake-attacker.example/callback",
@@ -61,6 +67,8 @@ def test_ai_apps_and_loopback_callbacks_can_register() -> None:
         "https://oauth-redirect.googleusercontent.com/r/fake?next=https://fake-attacker.example",
         "https://oauth-redirect.googleusercontent.com.fake-attacker.example/r/fake",
         "http://oauth-redirect.googleusercontent.com/r/fake",
+        "https://oauth-redirect-fake.googleusercontent.com/r/fake",
+        "https://oauth-redirect.googleusercontent.com/b/fake",
     ):
         refused = register(client, url)
         assert refused.status_code == 400, url

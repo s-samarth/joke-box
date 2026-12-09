@@ -15,6 +15,10 @@ from tests.connector_auth import challenge_for, hidden, rpc
 CALLBACKS = [
     ("ChatGPT", "https://chatgpt.com/connector_platform_oauth_redirect"),
     ("Gemini", "https://oauth-redirect.googleusercontent.com/r/user_bound_custom-mcp-fake123"),
+    (
+        "Gemini (/a/)",
+        "https://oauth-redirect.googleusercontent.com/a/user_bound_custom-mcp-fake123",
+    ),
     ("Cursor", "cursor://anysphere.cursor-mcp/oauth/callback"),
     ("Gemini CLI", "http://localhost:7777/oauth/callback"),
     ("Codex", "http://127.0.0.1:1455/callback"),
