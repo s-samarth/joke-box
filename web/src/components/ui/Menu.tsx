@@ -1,12 +1,10 @@
 /**
- * Menus on Radix primitives. Dropdown opens from a button; WithContextMenu opens on
- * right-click on desktop and long-press on touch.
+ * Menus on Radix primitives. Dropdown opens from a button.
  *
  * A long menu (every topic, then Manage topics) never runs off a phone screen: it is only as tall
  * as the room Radix measures between where it opens and the screen's edge, keeps clear of the
  * phone's bottom bar (so it flips up when there's more room above), and scrolls inside.
  */
-import * as ContextMenu from '@radix-ui/react-context-menu'
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 import { Check } from 'lucide-react'
 import type { ComponentProps, ReactNode } from 'react'
@@ -30,7 +28,6 @@ export type MenuRow = MenuItem | MenuHeading | 'divider'
 
 const look = 'z-50 min-w-48 overflow-y-auto overscroll-contain rounded-xl bg-ink-3 p-1.5 shadow-lift ring-1 ring-rule-strong'
 const dropdownPanel = `${look} max-h-[min(70dvh,var(--radix-dropdown-menu-content-available-height))]`
-const contextPanel = `${look} max-h-[min(70dvh,var(--radix-context-menu-content-available-height))]`
 
 /** Room to leave at the screen's edges: the phone's bottom bar (when it shows) and a little more. */
 function edgeClearance(): { top: number; bottom: number; left: number; right: number } {
@@ -46,9 +43,6 @@ const row = (danger?: boolean) =>
 // Rendered only while open, so the bar is measured when it matters, not on every render.
 function DropdownPanel(props: ComponentProps<typeof DropdownMenu.Content>) {
   return <DropdownMenu.Content collisionPadding={edgeClearance()} className={dropdownPanel} {...props} />
-}
-function ContextPanel(props: ComponentProps<typeof ContextMenu.Content>) {
-  return <ContextMenu.Content collisionPadding={edgeClearance()} className={contextPanel} {...props} />
 }
 
 function Items({ items, Item }: { items: MenuRow[]; Item: typeof DropdownMenu.Item }) {
@@ -91,19 +85,5 @@ export function Dropdown({ trigger, items, align = 'end', keepFocus }: DropdownP
         </DropdownPanel>
       </DropdownMenu.Portal>
     </DropdownMenu.Root>
-  )
-}
-
-export function WithContextMenu({ children, items }: { children: ReactNode; items: MenuItem[] }) {
-  if (!items.length) return <>{children}</>
-  return (
-    <ContextMenu.Root>
-      <ContextMenu.Trigger asChild>{children}</ContextMenu.Trigger>
-      <ContextMenu.Portal>
-        <ContextPanel>
-          <Items items={items} Item={ContextMenu.Item as typeof DropdownMenu.Item} />
-        </ContextPanel>
-      </ContextMenu.Portal>
-    </ContextMenu.Root>
   )
 }
