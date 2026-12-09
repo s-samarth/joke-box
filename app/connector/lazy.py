@@ -76,8 +76,9 @@ class Connector:
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if self.loaded is None:
             from app.connector import http  # noqa: PLC0415  (the point of this module)
+            from app.connector.trace import traced  # noqa: PLC0415  (TEMPORARY, Gemini)
 
-            self.loaded = http.build(scope["app"])
+            self.loaded = traced(http.build(scope["app"]))
         await self.loaded(scope, receive, send)
 
 
