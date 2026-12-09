@@ -16,6 +16,7 @@ missed. [docs/README.md](docs/README.md) lists every doc.
 | The web app | [docs/frontend.md](docs/frontend.md), [docs/design-system.md](docs/design-system.md) |
 | Why it's built this way | [docs/architecture.md](docs/architecture.md) |
 | What JokeBox is for, and who uses it | [docs/product.md](docs/product.md) |
+| Adding a rule here, or a new check | [docs/agentic-development.md](docs/agentic-development.md): prefer a check to a rule |
 
 ## Checks after every change
 

@@ -58,6 +58,7 @@ hold them instead, so breaking one fails CI:
 | A field left out of a save keeps what's stored: nothing the app sends gains a required field | same | Never: make the field optional |
 | Rules worked out twice agree (turns and shifts, the running order, a cluster's lead) | `tests/test_parity_cases.py` and `web/src/test/parity/parity.test.ts`, both reading the cases in `web/src/test/parity/` | Change the case first, then both sides |
 | No one reaches another person's material, through any route | `tests/test_isolation.py` | A new route with a new id parameter: add it to `PARAM_TABLES` |
+| Only invited, verified Google accounts sign in, and only to pages on this site | `tests/test_google_sign_in.py` | Never |
 | Files stay under 200 lines | `tests/test_file_sizes.py` | Split the file |
 | The Claude connector's tools keep their fields | `tests/test_connector_contract*.py` | See AGENTS.md |
 

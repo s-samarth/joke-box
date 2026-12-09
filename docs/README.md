@@ -14,5 +14,6 @@
 | [api.md](api.md) | The REST API and the AI connector's (MCP) tools |
 | [frontend.md](frontend.md) | The web app's structure, offline queue and caching |
 | [development.md](development.md) | Running it, checks, conventions, git, deploying |
+| [agentic-development.md](agentic-development.md) | Building with coding agents: what the code enforces, what stays judgment, and why (credits Lauren Tan and Samarth) |
 | [backups.md](backups.md) | Backups and restores |
 | [move-region.md](move-region.md) | How the deployment moved to Singapore, and the steps for a next move |
