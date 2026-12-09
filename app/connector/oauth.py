@@ -53,11 +53,16 @@ WEB_CALLBACKS = {
     "https://vscode.dev/redirect",
     "https://www.cursor.com/agents/mcp/oauth/callback",
 }
-# Gemini's web app sends each Google account back to its own address on Google's redirect
-# service, https://oauth-redirect.googleusercontent.com/r/user_bound_custom-mcp-<id>, so it
-# can't be one fixed entry above. Only that host, over https, with one /r/<name> segment.
-GOOGLE_REDIRECT_HOST = "oauth-redirect.googleusercontent.com"
-GOOGLE_REDIRECT_PATH = re.compile(r"/r/[A-Za-z0-9_-]{1,200}")
+# Gemini's web app registers six callbacks on Google's redirect service, all with one id per
+# Google account (user_bound_custom-mcp-<id>): the production host plus its -test and -sandbox
+# twins, each under /r/ and /a/. A registration is refused unless every callback passes, so all
+# six are allowed: only those three Google hosts, over https, with one /r/ or /a/ segment.
+GOOGLE_REDIRECT_HOSTS = {
+    "oauth-redirect.googleusercontent.com",
+    "oauth-redirect-test.googleusercontent.com",
+    "oauth-redirect-sandbox.googleusercontent.com",
+}
+GOOGLE_REDIRECT_PATH = re.compile(r"/[ra]/[A-Za-z0-9_-]{1,200}")
 LOOPBACK = {"localhost", "127.0.0.1", "::1"}
 # Schemes a browser would run or read itself, never an app's own sign-in callback.
 UNSAFE_SCHEMES = {"https", "http", "javascript", "data", "file", "blob", "about", "vbscript"}
@@ -68,11 +73,11 @@ MAX_CLIENT_NAME = 100
 
 
 def google_redirect(url: str) -> bool:
-    """Gemini's per-account callback on Google's redirect service, and nothing else there."""
+    """Gemini's per-account callbacks on Google's redirect service, and nothing else there."""
     parsed = urlparse(url)
     return (
         parsed.scheme == "https"
-        and parsed.netloc == GOOGLE_REDIRECT_HOST
+        and parsed.netloc in GOOGLE_REDIRECT_HOSTS
         and GOOGLE_REDIRECT_PATH.fullmatch(parsed.path) is not None
         and not (parsed.params or parsed.query or parsed.fragment)
     )
