@@ -41,6 +41,7 @@ from app.connector.consent import router as consent_router
 from app.connector.lazy import MCP_PATH as PATH
 from app.connector.lazy import Background, origin
 from app.connector.oauth import SCOPE, SCOPES, Provider
+from app.connector.scope_fit import fit_requested_scope
 
 
 def security() -> TransportSecuritySettings:
@@ -138,6 +139,8 @@ def build(app: FastAPI) -> ASGIApp:
     for route in auth_routes:  # Gemini sends its client id only in a Basic header
         if route.path in ("/token", "/revoke"):
             route.app = accept_basic_client_id(route.app)
+        if route.path == "/authorize":  # Gemini asks for every listed scope, shows too
+            route.app = fit_requested_scope(route.app, provider)
     router.routes.extend(auth_routes)
     router.routes.extend(create_protected_resource_routes(resource, [issuer], SCOPES))
     router.routes.append(Route(PATH, endpoint=protected(resource, provider)))
