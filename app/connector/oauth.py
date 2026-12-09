@@ -6,6 +6,7 @@ happens on the consent page (consent.py): /authorize sends the browser there, an
 makes the code once you allow Claude in.
 """
 
+import re
 import uuid
 from collections.abc import Callable
 from functools import partial
@@ -52,6 +53,11 @@ WEB_CALLBACKS = {
     "https://vscode.dev/redirect",
     "https://www.cursor.com/agents/mcp/oauth/callback",
 }
+# Gemini's web app sends each Google account back to its own address on Google's redirect
+# service, https://oauth-redirect.googleusercontent.com/r/user_bound_custom-mcp-<id>, so it
+# can't be one fixed entry above. Only that host, over https, with one /r/<name> segment.
+GOOGLE_REDIRECT_HOST = "oauth-redirect.googleusercontent.com"
+GOOGLE_REDIRECT_PATH = re.compile(r"/r/[A-Za-z0-9_-]{1,200}")
 LOOPBACK = {"localhost", "127.0.0.1", "::1"}
 # Schemes a browser would run or read itself, never an app's own sign-in callback.
 UNSAFE_SCHEMES = {"https", "http", "javascript", "data", "file", "blob", "about", "vbscript"}
@@ -61,9 +67,20 @@ MAX_REGISTRATION = 4096
 MAX_CLIENT_NAME = 100
 
 
+def google_redirect(url: str) -> bool:
+    """Gemini's per-account callback on Google's redirect service, and nothing else there."""
+    parsed = urlparse(url)
+    return (
+        parsed.scheme == "https"
+        and parsed.netloc == GOOGLE_REDIRECT_HOST
+        and GOOGLE_REDIRECT_PATH.fullmatch(parsed.path) is not None
+        and not (parsed.params or parsed.query or parsed.fragment)
+    )
+
+
 def allowed_redirect(url: str) -> bool:
     parsed = urlparse(url)
-    if url in WEB_CALLBACKS:
+    if url in WEB_CALLBACKS or google_redirect(url):
         return True
     if parsed.scheme == "http":
         return parsed.hostname in LOOPBACK

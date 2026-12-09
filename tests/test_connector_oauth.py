@@ -46,6 +46,7 @@ def test_ai_apps_and_loopback_callbacks_can_register() -> None:
         "https://chatgpt.com/connector_platform_oauth_redirect",
         "https://vscode.dev/redirect",
         "cursor://anysphere.cursor-mcp/oauth/callback",
+        "https://oauth-redirect.googleusercontent.com/r/user_bound_custom-mcp-fake123",
     ):
         assert register(client, url).status_code == 201, url
     for url in (
@@ -55,6 +56,11 @@ def test_ai_apps_and_loopback_callbacks_can_register() -> None:
         "javascript:alert(1)",
         "data:text/html,hi",
         "file:///etc/passwd",
+        "https://oauth-redirect.googleusercontent.com/elsewhere",
+        "https://oauth-redirect.googleusercontent.com/r/fake/extra",
+        "https://oauth-redirect.googleusercontent.com/r/fake?next=https://fake-attacker.example",
+        "https://oauth-redirect.googleusercontent.com.fake-attacker.example/r/fake",
+        "http://oauth-redirect.googleusercontent.com/r/fake",
     ):
         refused = register(client, url)
         assert refused.status_code == 400, url
