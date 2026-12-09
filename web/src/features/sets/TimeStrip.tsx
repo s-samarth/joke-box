@@ -93,5 +93,3 @@ export function TimeStrip({ strip, pxPerSecond, slot, total, fields, data, onPic
     </div>
   )
 }
-
-export const STRIP_LABEL = LABEL

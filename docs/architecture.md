@@ -47,7 +47,7 @@ CORS, the session is a plain HttpOnly cookie, and CSRF protection is one header 
 | Frontend | **React 19**, **TypeScript** (strict), **Vite 8**, **React Router 8** | |
 | Styling | **Tailwind CSS v4** with tokens in `@theme` | See [design-system.md](design-system.md) |
 | Server state | **TanStack Query v5**, persisted to IndexedDB (`idb-keyval`) | Caching, optimistic updates, offline replay |
-| UI behaviour | **Radix** (Dialog, Dropdown, Context Menu, Slider), **dnd-kit**, **lucide-react** | Accessible primitives; drag and drop that works on touch |
+| UI behaviour | **Radix** (Dialog, Dropdown), **dnd-kit**, **lucide-react** | Accessible primitives; drag and drop that works on touch |
 | PWA | **vite-plugin-pwa** (Workbox) | Precached app shell, manifest, update prompt |
 | Hosting | **Vercel**: the FastAPI preset plus the CDN for static files | Push to `main` deploys |
 | Quality | ruff, mypy (strict), pytest; oxlint, tsc, Vitest; GitHub Actions | |

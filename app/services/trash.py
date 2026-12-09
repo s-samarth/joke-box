@@ -74,10 +74,6 @@ def in_trash[T: Trashable](model: type[T], user: User) -> Select[T]:
     return query.order_by(model.deleted_at.desc()).execution_options(**{INCLUDE_TRASHED: True})
 
 
-def trashed[T: Trashable](db: Session, model: type[T], user: User) -> list[T]:
-    return list(db.scalars(in_trash(model, user)))
-
-
 def trashed_joke_ids(db: Session, user: User) -> set[uuid.UUID]:
     """Jokes in the Trash: sets keep their places but don't show them."""
     query = select(Joke.id).where(Joke.user_id == user.id, Joke.deleted_at.is_not(None))
