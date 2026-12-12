@@ -306,8 +306,8 @@ bottom:
   several headings is several tracks climbed side by side (material, stage and audience, say):
   one staircase per heading, each with its own next step, side by side on wider screens and
   stacked on a phone. Its card in the area shows one bar per track. Home shows a smaller copy.
-- **Write with a technique:** a sideways shelf of your techniques; tapping one opens a brainstorm
-  running it.
+- **Techniques:** a sideways shelf of your techniques; tapping one opens the note to read. A
+  brainstorm starts only from the note (**Brainstorm with this**), never straight from the shelf.
 - **Areas** as folders in their own colours, like the topic folders on Home: the count on the tab,
   the first few notes, and how many of each kind. **New area** is the last folder; **Arrange**
   lists them numbered: drag a row by its grip to reorder (it saves as you drop), or tap the
@@ -322,17 +322,25 @@ set builder, Stage). Deleting one asks where its notes should go. An area opens 
 (01 and 02 side by side), so the reading order is plain. **Arrange** (shown once there are two
 notes) lists them numbered: drag a grip to put them in reading order, saved as you drop in one
 request. Each card has a face for its kind: a checklist shows its first boxes,
-a technique a prompt and **Start**, a path its progress, a reference the start of the text. Each
+a technique its first prompt and how many prompts it has, a path its progress, a reference the start of the text. Each
 card's ⋯ menu moves it to another area or deletes it. Searching swaps the folders for matching
 cards from every area, packed as masonry and unnumbered, since they come from many areas.
 
-A note opens formatted: headings, lists (numbered items get a badge, indented items sit quietly under
+A note opens **locked for reading**, like Apple Notes or Bear in reading view: bigger type (17px,
+18px from a tablet up) with more space between lines and parts, and tapping the text selects it
+without opening anything. Tick boxes still tick and links still open. **Edit** at the top right
+unlocks it; **Done** locks it again. Every note opens locked, whatever it was left in. A technique
+has **Brainstorm with this** at the foot of the page.
+
+<img src="screenshots/desktop-craft-note.webp" width="45%" alt="A made-up craft note locked for reading on a MacBook"> <img src="screenshots/ipad-craft-note.webp" width="30%" alt="The note on an iPad"> <img src="screenshots/phone-craft-note-edit.webp" width="20%" alt="The same note in edit mode on a phone, with one part open">
+
+The note is formatted: headings, lists (numbered items get a badge, indented items sit quietly under
 their parent), **bold**, callouts, dividers, a line of steps joined by arrows drawn as a flow, tables
 (cards on a phone, so nothing scrolls sideways; wider up, a table with more columns than fit scrolls
 sideways instead of cutting off its last ones), and tick boxes you can tick straight away (the
 tick is saved into the note). Its area chip at the top moves it to another area.
 
-**Edit in place:** tap any part of the note (a paragraph, a list, a callout, a heading) and only that
+**Edit mode** (after **Edit**): tap any part of the note (a paragraph, a list, a callout, a heading) and only that
 part opens as a small editor, with **Save** (Cmd/Ctrl+Enter), **Cancel** (Escape), **Delete** and
 **Add below**. Tapping a table opens the table editor instead. With a mouse, hovering a part shows a
 pencil and a **+** that adds a block under it (text, heading, list, numbered list, tick boxes,
@@ -340,7 +348,7 @@ callout, steps, table or divider); **Add to the note** at the end adds one at th
 tick boxes still work as usual, and selecting text to copy doesn't open anything. If a part changed
 elsewhere while it was open (on another device, say), the edit isn't placed and a toast says so.
 
-**Edit note** switches to the form: name, kind, area, the note, where you learned it, a link and
+**Edit details**, at the foot of the page in edit mode, switches to the form: name, kind, area, the note, where you learned it, a link and
 hashtags, saved with **Save note** (offline too). The note's text box has a toolbar (heading, bold,
 list, numbered list, tick boxes, callout, steps, table, divider) and **Write** / **Preview** tabs.
 Enter carries a list, tick boxes or a callout on to the next line (Enter on an empty item ends it),

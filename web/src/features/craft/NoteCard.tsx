@@ -1,15 +1,15 @@
 /**
  * One craft note as a card whose face depends on how its kind behaves: a checklist shows its first boxes,
- * a technique a prompt and Start, a path its progress, a reference the start of the text.
+ * a technique its first prompt, a path its progress, a reference the start of the text.
  * The ⋯ menu moves it to another area or deletes it. Inside an area it carries its number there.
  *
  * Pattern: a stretched link (its ::after covers the card) makes the whole card one tap target,
- * while the menu and Start sit above it (relative z-10) and stay tappable on their own.
+ * while the menu sits above it (relative z-10) and stays tappable on its own. Every card opens the
+ * note to read: a technique starts a brainstorm only from its page (Brainstorm with this).
  */
 import { MoreHorizontal } from 'lucide-react'
 import type { CSSProperties } from 'react'
-import { Link, useNavigate } from 'react-router'
-import { newId } from '../../api/client'
+import { Link } from 'react-router'
 import { craftInput, useCraftKinds, useDeleteCraftNote, useSaveCraftNote } from '../../api/craft'
 import type { CraftArea, CraftNote } from '../../api/types'
 import { Dropdown, type MenuItem } from '../../components/ui/Menu'
@@ -20,7 +20,6 @@ import { areaColor, kindName, noteNumber, plainText } from './craftMeta'
 import { KIND_ICONS } from './kindIcons'
 
 function Face({ note }: { note: CraftNote }) {
-  const navigate = useNavigate()
   if (note.behaviour === 'checklist') {
     const items = listItems(note.body)
     return (
@@ -37,10 +36,7 @@ function Face({ note }: { note: CraftNote }) {
     return (
       <>
         <p className="mt-2.5 line-clamp-3 text-sm text-dim">{list.length ? `“${list[0]}”` : plainText(note.body)}</p>
-        <div className="mt-3 flex items-center justify-between gap-2">
-          <span className="text-xs text-faint tabular">{list.length ? `${list.length} prompts` : ''}</span>
-          <button type="button" onClick={() => navigate(`/brainstorm/${newId()}?technique=${note.id}`)} className="relative z-10 h-8 rounded-lg bg-tape px-3 text-sm font-semibold text-tape-ink hover:bg-[#f5da77]">Start</button>
-        </div>
+        {list.length > 0 && <p className="mt-2 text-xs text-faint tabular">{list.length} prompts</p>}
       </>
     )
   }

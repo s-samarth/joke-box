@@ -1,5 +1,5 @@
 /**
- * A note you can edit where you read it. Tap a paragraph, list or callout and only that block
+ * A note in edit mode (the note page's Edit button): you edit it where you read it. Tap a paragraph, list or callout and only that block
  * opens for editing; tap a table and the table editor opens. "+" adds a block below one (on
  * hover with a mouse, or "Add below" while editing on a phone), and the button at the end adds
  * one at the bottom. Links and tick boxes keep working as usual.
@@ -24,6 +24,8 @@ interface Props {
   onTick: (line: number) => void
   /** The block changed somewhere else while it was open, so the edit couldn't be placed. */
   onLost: () => void
+  /** The type and spacing, so editing looks like the reading it switched from. */
+  className?: string
 }
 
 type Editing =
@@ -40,7 +42,7 @@ const lineCount = (text: string) => {
 /** Clicks on these do their own thing rather than opening the block. */
 const OWN_CLICK = 'a, button, [role="checkbox"]'
 
-export function EditableBody({ body, onChange, onTick, onLost }: Props) {
+export function EditableBody({ body, onChange, onTick, onLost, className = BODY_TEXT }: Props) {
   const [editing, setEditing] = useState<Editing | null>(null)
   const spans = parseSpans(body)
   const last = spans.length ? spans[spans.length - 1].to : -1
@@ -102,7 +104,7 @@ export function EditableBody({ body, onChange, onTick, onLost }: Props) {
     )
 
   return (
-    <div className={BODY_TEXT}>
+    <div className={className}>
       {newEditor(-1)}
       {spans.map((s) => {
         const gap = s.block.type === 'heading' ? `${HEADING_GAP[s.block.level]} first:mt-0` : ''
