@@ -1,6 +1,6 @@
 /**
  * The craft technique a brainstorm session runs: its prompts one at a time, with the full note
- * folded away. With no technique yet, a menu offers your techniques from Craft.
+ * folded away (always: a technique with no prompts doesn't fill the screen with its note). With no technique yet, a menu offers your techniques from Craft.
  */
 import { ChevronDown, GraduationCap, Shuffle, X } from 'lucide-react'
 import { useState } from 'react'
@@ -55,7 +55,7 @@ export function TechniquePanel({ techniqueId, onChange }: Props) {
           </div>
         </div>
       )}
-      <details className="mt-3 text-sm" open={!prompt}>
+      <details className="mt-3 text-sm">
         <summary className="cursor-pointer select-none text-dim hover:text-paper">How it works</summary>
         <div className="mt-3"><NoteBody body={note.body} /></div>
       </details>

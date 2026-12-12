@@ -35,7 +35,8 @@ function Flow({ steps }: { steps: string[] }) {
   )
 }
 
-const HEADINGS = { 1: 'headline text-2xl', 2: 'text-lg font-semibold', 3: 'font-semibold text-dim' } as const
+/** Sized in em so a heading keeps its step above the text at any body size (24px and 18px at 15px). */
+const HEADINGS = { 1: 'headline text-[1.6em] leading-tight', 2: 'text-[1.2em] leading-snug font-semibold', 3: 'font-semibold text-dim' } as const
 
 /** One block of a note. `gap` adds a heading's top margin here; the editable view puts it on its own wrapper. */
 export function BlockView({ block, onTick, gap = true }: { block: Block; onTick?: (line: number) => void; gap?: boolean }) {
@@ -57,9 +58,9 @@ export function BlockView({ block, onTick, gap = true }: { block: Block; onTick?
   }
 }
 
-export function NoteBody({ body, onTick }: { body: string; onTick?: (line: number) => void }) {
+export function NoteBody({ body, onTick, className = BODY_TEXT }: { body: string; onTick?: (line: number) => void; className?: string }) {
   return (
-    <div className={BODY_TEXT}>
+    <div className={className}>
       {parseBody(body).map((block, i) => <BlockView key={i} block={block} onTick={onTick} />)}
     </div>
   )

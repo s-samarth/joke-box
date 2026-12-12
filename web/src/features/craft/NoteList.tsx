@@ -42,7 +42,7 @@ export function NoteList({ ordered, items, inline, onTick }: Props) {
             <span className={item.checked ? 'text-dim' : ''}>{inline(item.text)}</span>
           </div>
           {children.length > 0 && (
-            <ul className="mt-1 ml-[1.875rem] space-y-0.5 border-l border-rule pl-3 text-sm text-dim">
+            <ul className="mt-1 ml-[1.875rem] space-y-0.5 border-l border-rule pl-3 text-[0.93em] text-dim">
               {children.map((c) => (
                 <li key={c.line} className="flex gap-2">
                   {c.checked !== null && <Tick item={c} onTick={onTick} />}
