@@ -2,6 +2,7 @@
 import { Check } from 'lucide-react'
 import { Button } from '../../components/ui/Button'
 import type { ListItem } from './bodyFormat'
+import { Marks } from './Marks'
 import { inlineRuns } from './bodyFormat'
 
 interface Props {
@@ -30,7 +31,7 @@ export function TickList({ items, ticked, onTick, onReset }: Props) {
                   {on && <Check size={14} strokeWidth={3} />}
                 </span>
                 <span className={on ? 'text-dim' : ''}>
-                  {inlineRuns(item.text).map((r, i) => (r.bold ? <strong key={i} className="font-semibold">{r.text}</strong> : <span key={i}>{r.text}</span>))}
+                  {inlineRuns(item.text).map((r, i) => <Marks key={i} run={r} />)}
                 </span>
               </button>
             </li>

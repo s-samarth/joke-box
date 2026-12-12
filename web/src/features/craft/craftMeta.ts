@@ -93,7 +93,7 @@ export function lessonFrom(text: string, notes: CraftNote[], filing: Filing, pat
 export const plainText = (body: string): string =>
   body.split('\n')
     .filter((l) => !/^\s*(\|[\s:|-]*|-{3,}|\*{3,})\s*$/.test(l))
-    .map((l) => l.replace(/^\s*(#+\s+|>\s?|[-*]\s+|\d+[.)]\s+)?(\[[ xX]\]\s+)?/, '').replace(/\s*\|\s*/g, ' · ').replace(/^ · | · $/g, '').replaceAll('**', '').trim())
+    .map((l) => l.replace(/^\s*(#+\s+|>\s?|[-*]\s+|\d+[.)]\s+)?(\[[ xX]\]\s+)?/, '').replace(/\s*\|\s*/g, ' · ').replace(/^ · | · $/g, '').replace(/(\*{1,3}|`)(?=\S)([^*`]*?\S)\1/g, '$2').replace(/(?<![\w_])_(?=[^\s_])([^_]*?[^\s_])_(?![\w_])/g, '$1').replaceAll('**', '').trim())
     .filter(Boolean).join(' ')
 
 /** A note's number in its area, as on a contents page: 01, 02… 10. */

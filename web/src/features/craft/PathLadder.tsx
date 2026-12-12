@@ -10,6 +10,7 @@ import { useCraftNotes } from '../../api/craft'
 import { useJokes, useTopics } from '../../api/library'
 import { topicName } from '../../lib/jokeMeta'
 import { clock } from '../../lib/duration'
+import { Marks } from './Marks'
 import { inlineRuns, type ListItem } from './bodyFormat'
 import { mostSolidTopic, nextStep, targetMinutes, type Track } from './path'
 
@@ -37,7 +38,7 @@ function StepText({ label, item, clamp }: { label: string; item: ListItem; clamp
   return (
     <p className={`text-[15px] leading-snug ${clamp ? 'line-clamp-3' : ''}`}>
       <span className="text-faint">{label}</span>
-      {inlineRuns(item.text).map((r, i) => (r.bold ? <strong key={i} className="font-semibold">{r.text}</strong> : <span key={i}>{r.text}</span>))}
+      {inlineRuns(item.text).map((r, i) => <Marks key={i} run={r} />)}
     </p>
   )
 }

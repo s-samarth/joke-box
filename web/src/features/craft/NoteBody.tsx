@@ -4,6 +4,7 @@
  */
 import { ChevronRight } from 'lucide-react'
 import { inlineRuns, parseBody, type Block } from './bodyFormat'
+import { Marks } from './Marks'
 import { NoteList } from './NoteList'
 import { NoteTable } from './NoteTable'
 import { BODY_TEXT, HEADING_GAP } from './noteStyle'
@@ -11,10 +12,9 @@ import { BODY_TEXT, HEADING_GAP } from './noteStyle'
 function Inline({ text }: { text: string }) {
   return (
     <>
-      {inlineRuns(text).map((r, i) => {
-        if (r.href) return <a key={i} href={r.href} target="_blank" rel="noopener noreferrer" className="break-all text-tape underline decoration-tape/40 underline-offset-2 hover:decoration-tape">{r.text}</a>
-        return r.bold ? <strong key={i} className="font-semibold text-paper">{r.text}</strong> : <span key={i}>{r.text}</span>
-      })}
+      {inlineRuns(text).map((r, i) => r.href
+        ? <a key={i} href={r.href} target="_blank" rel="noopener noreferrer" className="break-all text-tape underline decoration-tape/40 underline-offset-2 hover:decoration-tape"><Marks run={r} /></a>
+        : <Marks key={i} run={r} />)}
     </>
   )
 }
