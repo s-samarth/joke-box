@@ -8,7 +8,8 @@ import { Link } from 'react-router'
 import { useCraftNotes } from '../../api/craft'
 import { Button } from '../../components/ui/Button'
 import { Dropdown } from '../../components/ui/Menu'
-import { prompts } from '../craft/bodyFormat'
+import { inlineRuns, prompts } from '../craft/bodyFormat'
+import { Marks } from '../craft/Marks'
 import { NoteBody } from '../craft/NoteBody'
 
 interface Props {
@@ -47,7 +48,7 @@ export function TechniquePanel({ techniqueId, onChange }: Props) {
       </div>
       {prompt && (
         <div className="mt-3">
-          <p className="headline text-2xl leading-tight sm:text-3xl" aria-live="polite">{prompt}</p>
+          <p className="headline text-2xl leading-tight sm:text-3xl" aria-live="polite">{inlineRuns(prompt).map((r, i) => <Marks key={i} run={r} />)}</p>
           <div className="mt-3 flex items-center gap-2">
             <Button small variant="tape" onClick={() => setAt(at + 1)}>Next prompt</Button>
             <Button small variant="quiet" icon={<Shuffle size={15} />} onClick={() => setAt(Math.floor(Math.random() * list.length))}>Any prompt</Button>

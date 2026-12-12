@@ -35,7 +35,7 @@ function Face({ note }: { note: CraftNote }) {
     const list = prompts(note.body)
     return (
       <>
-        <p className="mt-2.5 line-clamp-3 text-sm text-dim">{list.length ? `“${list[0]}”` : plainText(note.body)}</p>
+        <p className="mt-2.5 line-clamp-3 text-sm text-dim">{list.length ? `“${plainText(list[0])}”` : plainText(note.body)}</p>
         {list.length > 0 && <p className="mt-2 text-xs text-faint tabular">{list.length} prompts</p>}
       </>
     )

@@ -335,7 +335,7 @@ has **Brainstorm with this** at the foot of the page.
 <img src="screenshots/desktop-craft-note.webp" width="45%" alt="A made-up craft note locked for reading on a MacBook"> <img src="screenshots/ipad-craft-note.webp" width="30%" alt="The note on an iPad"> <img src="screenshots/phone-craft-note-edit.webp" width="20%" alt="The same note in edit mode on a phone, with one part open">
 
 The note is formatted: headings, lists (numbered items get a badge, indented items sit quietly under
-their parent), **bold**, callouts, dividers, a line of steps joined by arrows drawn as a flow, tables
+their parent), **bold**, *italic* (`*` or `_`), both at once or one inside the other, `code`, callouts, dividers, a line of steps joined by arrows drawn as a flow, tables
 (cards on a phone, so nothing scrolls sideways; wider up, a table with more columns than fit scrolls
 sideways instead of cutting off its last ones), and tick boxes you can tick straight away (the
 tick is saved into the note). Its area chip at the top moves it to another area.
